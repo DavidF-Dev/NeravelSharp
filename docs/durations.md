@@ -25,7 +25,7 @@ NeravelDuration.FromDays(0.0625m);      // 6.25 nh
 NeravelDuration.FromTimeSpan(TimeSpan.FromMinutes(90)); // 6.25 nh
 ```
 
-`FromMinutes`, `FromHours` and `FromDays` take a `decimal`, so values such as `6.25m` are exact. The value must come to a whole number of ticks. Otherwise they throw `ArgumentException`:
+`FromMinutes`, `FromHours` and `FromDays` take a `decimal`, so values such as `6.25m` are exact. The value must come to a whole number of ticks. Otherwise they throw `ArgumentException`. A value too large for a duration throws `OverflowException`.
 
 ```csharp
 NeravelDuration.FromHours(4.16666m);   // throws: 41,666.6 ticks
@@ -33,7 +33,7 @@ NeravelDuration.FromHours(4.16666m);   // throws: 41,666.6 ticks
 
 `FromTimeSpan` truncates toward zero instead. One civil hour is 41,666 ticks, and the remaining 57.6 ms is dropped.
 
-`NeravelDuration.Zero`, `MinValue` and `MaxValue` are also available.
+`NeravelDuration.Zero`, `MinValue` and `MaxValue` are also available. A duration holds its ticks in a `long`, so `MaxValue` is `922337203685477.5807 nh`.
 
 ## Totals
 
@@ -47,7 +47,7 @@ film.TotalDays;      // 0.0625 (decimal)
 film.ToTimeSpan();   // 01:30:00
 ```
 
-`ToTimeSpan` is exact.
+`ToTimeSpan` is exact. It throws `OverflowException` if the duration is longer than a `TimeSpan` can hold.
 
 Some everyday durations:
 
@@ -74,7 +74,7 @@ a / b;        // 1.68 (decimal ratio)
 
 Durations compare with `<`, `>`, `==` and the other operators.
 
-Arithmetic that overflows throws `OverflowException`. Division by a `long` truncates toward zero to whole ticks.
+Arithmetic that overflows throws `OverflowException`, including `MinValue.Abs()` and `-MinValue`. Division by a `long` truncates toward zero to whole ticks, so −7 ticks divided by 2 is −3 ticks. Dividing by zero, or by `NeravelDuration.Zero`, throws `DivideByZeroException`.
 
 ### With times and dates
 
@@ -86,12 +86,36 @@ var next = late.Add(NeravelDuration.FromHours(10), out int wrappedDays);
 // next: 050:000, wrappedDays: 1
 ```
 
+A negative duration wraps backwards, and `wrappedDays` is negative:
+
+```csharp
+new NeravelTime(5, 0, 0).Add(NeravelDuration.FromHours(-10), out int days);
+// 950:000, days: -1
+```
+
 Adding a duration to a `NeravelDateTime` carries into the date:
 
 ```csharp
 var reading = NeravelDateTime.Parse("2027-B01 950:000");
 reading + NeravelDuration.FromHours(10);   // 2027-B02 050:000
 reading - NeravelDuration.FromHours(10);   // 2027-B01 850:000
+```
+
+If the result would fall outside `NeravelDateTime.MinValue` to `MaxValue`, `+`, `-` and `Add` throw `ArgumentOutOfRangeException`.
+
+## Text
+
+Durations format as the shortest exact decimal in Neravel hours: `6.25 nh`, `-6.25 nh`, `0.0001 nh` for one tick, and `150 nh` for one and a half days. The `m`, `t` and `P` formats give Neravel minutes, ticks and percent of a day. See [Formatting and parsing](formatting.md).
+
+```csharp
+var film = NeravelDuration.FromHours(6.25m);
+film.ToString();       // 6.25 nh
+film.ToString("m");    // 625 nmin
+film.ToString("t");    // 62500 ticks
+film.ToString("P");    // 6.25%
+
+NeravelDuration.Parse("-6.25 nh");          // -6.25 nh
+NeravelDuration.ParseExact("625 nmin", "m"); // 6.25 nh
 ```
 
 ## Wall-clock difference versus elapsed time
