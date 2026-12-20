@@ -19,7 +19,6 @@ public readonly partial struct NeravelDate :
     internal const int MaxDayNumber = 3_652_058;
 
     private const int DaysPer400Years = 146_097;
-    private const int DaysPer100Years = 36_524;
     private const int DaysPer4Years = 1_461;
 
     private readonly int _dayNumber;
@@ -303,20 +302,14 @@ public readonly partial struct NeravelDate :
         return (y * 365) + (y / 4) - (y / 100) + (y / 400);
     }
 
-    // Splits a day number into year and zero-based day of the year using whole
-    // 400-, 100-, 4- and 1-year cycles, as the Gregorian leap rule repeats on them.
+    // Splits a day number into year and zero-based day of the year, as DateTime does.
+    // Counting in quarter days makes the century and four-year cycles exact divisions,
+    // so no correction is needed for the last day of a cycle.
     internal static void GetYearAndDayIndex(int dayNumber, out int year, out int dayIndex)
     {
-        int n = dayNumber;
-        int y400 = n / DaysPer400Years;
-        n -= y400 * DaysPer400Years;
-        int y100 = Math.Min(3, n / DaysPer100Years);
-        n -= y100 * DaysPer100Years;
-        int y4 = n / DaysPer4Years;
-        n -= y4 * DaysPer4Years;
-        int y1 = Math.Min(3, n / 365);
-        n -= y1 * 365;
-        year = (y400 * 400) + (y100 * 100) + (y4 * 4) + y1 + 1;
-        dayIndex = n;
+        (uint centuries, uint quarterDays) = Math.DivRem(((uint)dayNumber * 4) | 3, DaysPer400Years);
+        quarterDays |= 3;
+        year = (int)((centuries * 100) + (quarterDays / DaysPer4Years)) + 1;
+        dayIndex = (int)(quarterDays % DaysPer4Years / 4);
     }
 }
