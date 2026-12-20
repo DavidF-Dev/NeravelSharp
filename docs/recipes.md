@@ -26,18 +26,21 @@ Holidays still make some months shorter than others. If you compare counts, divi
 
 ### Paired months
 
-Months paired as A+B, C+D … Y+Z give steadier totals when holidays fall unevenly. The library has no type for them, but they are easy to compute:
+Pairs of months, A+B, C+D … Y+Z, give steadier totals when holidays fall unevenly. Each pair is 28 days with four of every weekday. `MonthPair` is null on threshold days, so they stay apart here too:
 
 ```csharp
-static (int Year, int Pair) PairOf(NeravelDate date) => (date.Year, (int)date.Month / 2);
+var byPair = sales
+    .Select(s => (Pair: s.Date.ToNeravel().MonthPair, s.Amount))
+    .Where(s => s.Pair is not null)
+    .GroupBy(s => s.Pair!.Value)
+    .OrderBy(g => g.Key)
+    .Select(g => new { Pair = g.Key, Total = g.Sum(s => s.Amount) });
 
-static string PairLabel(int pair) =>
-    $"{(NeravelMonth)(pair * 2)}+{(NeravelMonth)(pair * 2 + 1)}";
-
-PairLabel(PairOf(new NeravelDate(2027, NeravelMonth.B, 1)).Pair);   // A+B
+new NeravelDate(2027, NeravelMonth.B, 1).MonthPair;   // 2027-A+B
+new NeravelMonthPair(2028, 13).LastDay;               // 2028-Z14 (29 December)
 ```
 
-Exclude threshold days before pairing, as above.
+A full year gives 13 groups.
 
 ## A live clock
 

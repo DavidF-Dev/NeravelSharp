@@ -3,6 +3,8 @@ const Neravel.NeravelDuration.BclTicksPerTick = 864000 -> long
 const Neravel.NeravelDuration.TicksPerDay = 1000000 -> long
 const Neravel.NeravelDuration.TicksPerHour = 10000 -> long
 const Neravel.NeravelDuration.TicksPerMinute = 100 -> long
+const Neravel.NeravelMonthPair.DaysPerPair = 28 -> int
+const Neravel.NeravelMonthPair.PairsPerYear = 13 -> int
 Neravel.AmbiguousTimeResolution
 Neravel.AmbiguousTimeResolution.Earlier = 0 -> Neravel.AmbiguousTimeResolution
 Neravel.AmbiguousTimeResolution.Later = 1 -> Neravel.AmbiguousTimeResolution
@@ -35,6 +37,7 @@ Neravel.NeravelDate.Deconstruct(out int year, out Neravel.NeravelMonth month, ou
 Neravel.NeravelDate.Equals(Neravel.NeravelDate other) -> bool
 Neravel.NeravelDate.IsThreshold.get -> bool
 Neravel.NeravelDate.Month.get -> Neravel.NeravelMonth
+Neravel.NeravelDate.MonthPair.get -> Neravel.NeravelMonthPair?
 Neravel.NeravelDate.NeravelDate() -> void
 Neravel.NeravelDate.NeravelDate(int year, Neravel.NeravelMonth month, int day) -> void
 Neravel.NeravelDate.ToDateOnly() -> System.DateOnly
@@ -62,6 +65,7 @@ Neravel.NeravelDateTime.Hour.get -> int
 Neravel.NeravelDateTime.IsThreshold.get -> bool
 Neravel.NeravelDateTime.Minute.get -> int
 Neravel.NeravelDateTime.Month.get -> Neravel.NeravelMonth
+Neravel.NeravelDateTime.MonthPair.get -> Neravel.NeravelMonthPair?
 Neravel.NeravelDateTime.NeravelDateTime() -> void
 Neravel.NeravelDateTime.NeravelDateTime(Neravel.NeravelDate date, Neravel.NeravelTime time) -> void
 Neravel.NeravelDateTime.Tick.get -> int
@@ -118,6 +122,25 @@ Neravel.NeravelMonth.X = 23 -> Neravel.NeravelMonth
 Neravel.NeravelMonth.Y = 24 -> Neravel.NeravelMonth
 Neravel.NeravelMonth.Z = 25 -> Neravel.NeravelMonth
 Neravel.NeravelMonthExtensions
+Neravel.NeravelMonthPair
+Neravel.NeravelMonthPair.AddPairs(int pairs) -> Neravel.NeravelMonthPair
+Neravel.NeravelMonthPair.CompareTo(Neravel.NeravelMonthPair other) -> int
+Neravel.NeravelMonthPair.CompareTo(object? obj) -> int
+Neravel.NeravelMonthPair.Contains(Neravel.NeravelDate date) -> bool
+Neravel.NeravelMonthPair.Deconstruct(out int year, out int number) -> void
+Neravel.NeravelMonthPair.Equals(Neravel.NeravelMonthPair other) -> bool
+Neravel.NeravelMonthPair.FirstDay.get -> Neravel.NeravelDate
+Neravel.NeravelMonthPair.FirstMonth.get -> Neravel.NeravelMonth
+Neravel.NeravelMonthPair.LastDay.get -> Neravel.NeravelDate
+Neravel.NeravelMonthPair.NeravelMonthPair() -> void
+Neravel.NeravelMonthPair.NeravelMonthPair(int year, int number) -> void
+Neravel.NeravelMonthPair.Number.get -> int
+Neravel.NeravelMonthPair.SecondMonth.get -> Neravel.NeravelMonth
+Neravel.NeravelMonthPair.ToString(string? format) -> string!
+Neravel.NeravelMonthPair.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Neravel.NeravelMonthPair.TryFormat(System.Span<byte> utf8Destination, out int bytesWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelMonthPair.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelMonthPair.Year.get -> int
 Neravel.NeravelTime
 Neravel.NeravelTime.Add(Neravel.NeravelDuration duration) -> Neravel.NeravelTime
 Neravel.NeravelTime.Add(Neravel.NeravelDuration duration, out int wrappedDays) -> Neravel.NeravelTime
@@ -144,6 +167,8 @@ Neravel.Serialization.NeravelDateTimeJsonConverter
 Neravel.Serialization.NeravelDateTimeJsonConverter.NeravelDateTimeJsonConverter() -> void
 Neravel.Serialization.NeravelDurationJsonConverter
 Neravel.Serialization.NeravelDurationJsonConverter.NeravelDurationJsonConverter() -> void
+Neravel.Serialization.NeravelMonthPairJsonConverter
+Neravel.Serialization.NeravelMonthPairJsonConverter.NeravelMonthPairJsonConverter() -> void
 Neravel.Serialization.NeravelTimeJsonConverter
 Neravel.Serialization.NeravelTimeJsonConverter.NeravelTimeJsonConverter() -> void
 Neravel.SkippedTimeResolution
@@ -158,6 +183,9 @@ override Neravel.NeravelDateTime.ToString() -> string!
 override Neravel.NeravelDuration.Equals(object? obj) -> bool
 override Neravel.NeravelDuration.GetHashCode() -> int
 override Neravel.NeravelDuration.ToString() -> string!
+override Neravel.NeravelMonthPair.Equals(object? obj) -> bool
+override Neravel.NeravelMonthPair.GetHashCode() -> int
+override Neravel.NeravelMonthPair.ToString() -> string!
 override Neravel.NeravelTime.Equals(object? obj) -> bool
 override Neravel.NeravelTime.GetHashCode() -> int
 override Neravel.NeravelTime.ToString() -> string!
@@ -173,6 +201,10 @@ override Neravel.Serialization.NeravelDurationJsonConverter.Read(ref System.Text
 override Neravel.Serialization.NeravelDurationJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDuration
 override Neravel.Serialization.NeravelDurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDuration value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Neravel.Serialization.NeravelDurationJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDuration value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelMonthPairJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelMonthPair
+override Neravel.Serialization.NeravelMonthPairJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelMonthPair
+override Neravel.Serialization.NeravelMonthPairJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelMonthPair value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelMonthPairJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelMonthPair value, System.Text.Json.JsonSerializerOptions! options) -> void
 override Neravel.Serialization.NeravelTimeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelTime
 override Neravel.Serialization.NeravelTimeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelTime
 override Neravel.Serialization.NeravelTimeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelTime value, System.Text.Json.JsonSerializerOptions! options) -> void
@@ -298,6 +330,27 @@ static Neravel.NeravelExtensions.ToNeravel(this System.TimeOnly time) -> Neravel
 static Neravel.NeravelExtensions.ToNeravelDuration(this System.TimeSpan timeSpan) -> Neravel.NeravelDuration
 static Neravel.NeravelMonthExtensions.GetLetter(this Neravel.NeravelMonth month) -> char
 static Neravel.NeravelMonthExtensions.GetSpokenName(this Neravel.NeravelMonth month) -> string!
+static Neravel.NeravelMonthPair.FromMonth(int year, Neravel.NeravelMonth month) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.MaxValue.get -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.MinValue.get -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.operator !=(Neravel.NeravelMonthPair left, Neravel.NeravelMonthPair right) -> bool
+static Neravel.NeravelMonthPair.operator <(Neravel.NeravelMonthPair left, Neravel.NeravelMonthPair right) -> bool
+static Neravel.NeravelMonthPair.operator <=(Neravel.NeravelMonthPair left, Neravel.NeravelMonthPair right) -> bool
+static Neravel.NeravelMonthPair.operator ==(Neravel.NeravelMonthPair left, Neravel.NeravelMonthPair right) -> bool
+static Neravel.NeravelMonthPair.operator >(Neravel.NeravelMonthPair left, Neravel.NeravelMonthPair right) -> bool
+static Neravel.NeravelMonthPair.operator >=(Neravel.NeravelMonthPair left, Neravel.NeravelMonthPair right) -> bool
+static Neravel.NeravelMonthPair.Parse(string! s) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.Parse(string! s, System.IFormatProvider? provider) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.Parse(System.ReadOnlySpan<byte> utf8Text) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.Parse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.Parse(System.ReadOnlySpan<char> s) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Neravel.NeravelMonthPair
+static Neravel.NeravelMonthPair.TryParse(string? s, out Neravel.NeravelMonthPair result) -> bool
+static Neravel.NeravelMonthPair.TryParse(string? s, System.IFormatProvider? provider, out Neravel.NeravelMonthPair result) -> bool
+static Neravel.NeravelMonthPair.TryParse(System.ReadOnlySpan<byte> utf8Text, out Neravel.NeravelMonthPair result) -> bool
+static Neravel.NeravelMonthPair.TryParse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider, out Neravel.NeravelMonthPair result) -> bool
+static Neravel.NeravelMonthPair.TryParse(System.ReadOnlySpan<char> s, out Neravel.NeravelMonthPair result) -> bool
+static Neravel.NeravelMonthPair.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Neravel.NeravelMonthPair result) -> bool
 static Neravel.NeravelTime.explicit operator Neravel.NeravelTime(System.TimeOnly time) -> Neravel.NeravelTime
 static Neravel.NeravelTime.explicit operator System.TimeOnly(Neravel.NeravelTime time) -> System.TimeOnly
 static Neravel.NeravelTime.FromTickOfDay(int tickOfDay) -> Neravel.NeravelTime

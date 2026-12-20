@@ -43,7 +43,7 @@ The Neravel rules themselves are summarised in [specification.md](specification.
 | 4 | Days in month | `DaysInMonth` is 14 for every month. Threshold days are counted separately. |
 | 5 | Adding months | Moves by month index; clamps the day to 14. `2026-Z15` + 1 month = `2027-A14`. |
 | 6 | Adding years | Keeps month and day; `Z16` clamps to `Z15` in a common year. |
-| 7 | Paired months | Not in version 1. |
+| 7 | Paired months | `NeravelMonthPair` (A+B … Y+Z, 13 a year). Threshold days belong to no pair. |
 | 8 | Percent | `decimal`. The percent format truncates to two decimals, matching the site. |
 | 9 | Durations | Whole ticks in a `long`. Can be negative. Shown as total nh beyond a day; no day component. |
 | 10 | Clock formats | `625:000`, `62.50%`, `62:50`, `62:50:00`, `625000`. |
@@ -92,6 +92,7 @@ A calendar date. Stores the day number (days since 0001-01-01, as `DateOnly.DayN
 | `static FromDateOnly(DateOnly)`, `static FromDateTime(DateTime)` | `FromDateTime` uses the date as shown, whatever its `Kind`. |
 | `Year`, `Month`, `Day`, `DayOfYear`, `DayOfWeek`, `DayNumber` | `DayOfWeek` is `System.DayOfWeek`. |
 | `IsThreshold` | True for `Z15` and `Z16`. |
+| `MonthPair` | `NeravelMonthPair?`: null for a threshold day. Also on `NeravelDateTime`. |
 | `AddDays(int)`, `AddMonths(int)`, `AddYears(int)` | See decisions 5 and 6. |
 | `ToFirstOfMonth()` | Day 1 of the same month. For a threshold day, `Z01`. |
 | `Deconstruct(out year, out month, out day)` | |
@@ -102,6 +103,24 @@ A calendar date. Stores the day number (days since 0001-01-01, as `DateOnly.DayN
 | `MinValue`, `MaxValue` | `0001-A01`, `9999-Z15`. |
 
 `default(NeravelDate)` is `0001-A01`.
+
+### `NeravelMonthPair`
+
+Two adjacent months, A+B to Y+Z: a 28-day reporting period with four of every weekday. Stores the pair index since 0001-A+B in an `int`.
+
+| Member | Notes |
+|---|---|
+| `NeravelMonthPair(int year, int number)` | `number` is 1 (A+B) to 13 (Y+Z). |
+| `static FromMonth(int year, NeravelMonth month)` | The pair holding the month. |
+| `Year`, `Number`, `FirstMonth`, `SecondMonth` | |
+| `FirstDay`, `LastDay` | Day 1 of the first month, day 14 of the second. |
+| `Contains(NeravelDate)` | False for threshold days. |
+| `AddPairs(int)` | Runs on across years. |
+| `Deconstruct(out year, out number)` | |
+| `DaysPerPair`, `PairsPerYear` | 28 and 13. |
+| `MinValue`, `MaxValue` | `0001-A+B`, `9999-Y+Z`. |
+
+`default(NeravelMonthPair)` is `0001-A+B`. The only text form is `G`, `2027-A+B`; it is sortable and round-trips. Interfaces as for the other types, including JSON and `TypeConverter`.
 
 ### `NeravelTime`
 
@@ -215,6 +234,12 @@ Formatting never allocates through `TryFormat`. Output is identical on every cul
 |---|---|
 | `G` or `s` (default) | `2027-B01 500:000` |
 | `d` | `01B27 500:000` |
+
+**`NeravelMonthPair`**
+
+| Format | Example |
+|---|---|
+| `G` (default) | `2027-A+B` |
 
 **`NeravelDuration`**
 
@@ -361,7 +386,7 @@ The repository `README.md` gives a short overview and links into `docs/`.
 
 ## Out of scope for version 1
 
-- Paired months (A+B … Y+Z) and other reporting periods.
+- Other reporting periods, such as a year-and-month type.
 - A zoned type that keeps instant, zone and reading together (`NeravelZonedDateTime`).
 - Recurrence rules and calendar (iCalendar) export.
 - NodaTime interoperability (possible separate package).

@@ -54,6 +54,9 @@ public readonly partial struct NeravelDateTime :
     /// <summary>Gets whether the date is a threshold day (Z15 or Z16).</summary>
     public bool IsThreshold => Date.IsThreshold;
 
+    /// <summary>Gets the pair of months that contains the date, or <see langword="null"/> for a threshold day.</summary>
+    public NeravelMonthPair? MonthPair => Date.MonthPair;
+
     /// <summary>Gets the Neravel hour, 0 to 99.</summary>
     public int Hour => Time.Hour;
 

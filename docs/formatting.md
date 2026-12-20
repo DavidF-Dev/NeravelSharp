@@ -16,6 +16,12 @@ If your project enables analyzer rule CA1305, it warns when you call `ToString(f
 | `d` | `01B27` | `15Z27` | Display form, DDMYY. Does not sort. |
 | `L` | `B · Bernal` | `Z · Zyra` | Month letter and spoken name. Format only: it cannot be parsed. |
 
+### `NeravelMonthPair`
+
+| Format | Example | Notes |
+|---|---|---|
+| `G` (default) | `2027-A+B` | Year, then the two month letters. Sortable. Round-trips. The only format. |
+
 ### `NeravelTime`
 
 All forms punctuate the same six digits of the tick of the day.
@@ -242,11 +248,13 @@ JsonSerializer.Serialize(new Dictionary<NeravelDate, int> { [meeting.Day] = 1 })
 // {"2027-B01":1}
 ```
 
+The default encoder writes the `+` in a month pair as `\u002B`, so `2027-A+B` appears as `"2027-A\u002BB"`. Reading accepts both. Use `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` if you want a plain `+`.
+
 Reading JSON uses the same strict rules as `Parse`. A value that is not a string, or not in the `G` format, throws `JsonException`.
 
 ### Source generation and AOT
 
-The converters are public classes in the `Neravel.Serialization` namespace: `NeravelDateJsonConverter`, `NeravelTimeJsonConverter`, `NeravelDateTimeJsonConverter` and `NeravelDurationJsonConverter`. The source generator finds them through the attribute on each type, so a `JsonSerializerContext` needs no extra setup:
+The converters are public classes in the `Neravel.Serialization` namespace: `NeravelDateJsonConverter`, `NeravelTimeJsonConverter`, `NeravelDateTimeJsonConverter`, `NeravelDurationJsonConverter` and `NeravelMonthPairJsonConverter`. The source generator finds them through the attribute on each type, so a `JsonSerializerContext` needs no extra setup:
 
 ```csharp
 [JsonSerializable(typeof(Meeting))]

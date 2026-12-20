@@ -77,6 +77,22 @@ public class EqualityAndOrderingTests
     }
 
     [Fact]
+    public void NeravelMonthPair_EqualityAndOrdering_AreConsistent()
+    {
+        AssertConsistent(
+            new NeravelMonthPair(2027, 13),
+            NeravelMonthPair.FromMonth(2027, NeravelMonth.Z),
+            new NeravelMonthPair(2028, 1),
+            (a, b) => a == b,
+            (a, b) => a != b,
+            (a, b) => a < b,
+            (a, b) => a <= b,
+            (a, b) => a > b,
+            (a, b) => a >= b);
+        AssertDefaultIsMinimum(NeravelMonthPair.MinValue, NeravelMonthPair.MaxValue);
+    }
+
+    [Fact]
     public void NeravelDate_OrderingMatchesDayNumberAcrossCycle()
     {
         NeravelDate previous = NeravelDate.FromDateOnly(new DateOnly(1999, 12, 31));

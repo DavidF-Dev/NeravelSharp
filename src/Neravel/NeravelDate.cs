@@ -94,6 +94,16 @@ public readonly partial struct NeravelDate :
     /// <summary>Gets the number of days since 0001-A01, numbered as <see cref="DateOnly.DayNumber"/>.</summary>
     public int DayNumber => _dayNumber;
 
+    /// <summary>Gets the pair of months that contains this date, or <see langword="null"/> for a threshold day.</summary>
+    public NeravelMonthPair? MonthPair
+    {
+        get
+        {
+            GetYearAndDayIndex(_dayNumber, out int year, out int index);
+            return index < RegularDaysPerYear ? NeravelMonthPair.FromYearAndDayIndexUnchecked(year, index) : null;
+        }
+    }
+
     /// <summary>Gets whether this is a threshold day (Z15 or Z16), outside the 26 regular months.</summary>
     public bool IsThreshold
     {

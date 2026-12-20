@@ -30,6 +30,7 @@ Neravel splits the year into 26 lettered months of 14 days, and the day into a m
 | `NeravelTime` | A time of day, in whole ticks | `500:000` |
 | `NeravelDateTime` | A date and time, with no time zone | `2027-B01 500:000` |
 | `NeravelDuration` | An amount of time, in whole ticks | `6.25 nh` |
+| `NeravelMonthPair` | Two adjacent months, A+B to Y+Z | `2027-A+B` |
 | `NeravelMonth` | A month letter, `A` to `Z` | `NeravelMonth.B` |
 | `NeravelClock` | Reads the current date and time in a zone | `NeravelClock.System.Now` |
 

@@ -52,6 +52,7 @@ NeravelDateTime now = NeravelClock.System.Now;   // the current reading in the l
 | `NeravelTime` | A time of day, in whole ticks | `500:000` |
 | `NeravelDateTime` | A date and time, with no time zone | `2027-B01 500:000` |
 | `NeravelDuration` | An amount of time, in whole ticks | `6.25 nh` |
+| `NeravelMonthPair` | Two adjacent months, A+B to Y+Z | `2027-A+B` |
 | `NeravelMonth` | A month letter, `A` to `Z` | `NeravelMonth.B` |
 | `NeravelClock` | Reads the current date and time in a zone | `NeravelClock.System.Now` |
 

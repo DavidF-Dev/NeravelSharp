@@ -56,6 +56,15 @@ date.IsThreshold;                  // true
 date.ToFirstOfMonth();             // 2027-Z01
 ```
 
+### Paired months
+
+Two adjacent months make a *pair*: A+B, C+D … Y+Z, 13 a year. A pair is 28 days with four of every weekday, and evens out holidays better than a single month. Threshold days belong to no pair.
+
+```csharp
+var pair = new NeravelDate(2027, NeravelMonth.B, 1).MonthPair;   // 2027-A+B
+NeravelDate.FromDateOnly(new DateOnly(2027, 12, 31)).MonthPair;  // null
+```
+
 ### Weekdays
 
 Weekdays are the ordinary civil weekdays. Neravel never pauses or renames them, not even on threshold days. `DayOfWeek` returns `System.DayOfWeek`.
