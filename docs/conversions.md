@@ -30,6 +30,8 @@ DateOnly e = (DateOnly)a;
 
 The casts are explicit on purpose. Time conversions can lose precision, and implicit conversions make overload resolution surprising.
 
+There are four pairs of casts, one per type: `NeravelDate` and `DateOnly`, `NeravelTime` and `TimeOnly`, `NeravelDateTime` and `DateTime`, and `NeravelDuration` and `TimeSpan`. A cast to `DateTime` gives `DateTimeKind.Unspecified`.
+
 ## What is lossy
 
 Neravel times hold whole ticks. A tick is 86.4 ms.
@@ -68,7 +70,7 @@ NeravelTime time = new TimeOnly(15, 3).ToNeravel();          // 627:083
 NeravelTime fromSpan = NeravelTime.FromTimeSpan(TimeSpan.FromHours(12)); // 500:000
 
 TimeOnly civil = time.ToTimeOnly();    // 15:02:59.9712
-TimeSpan sinceMidnight = time.ToTimeSpan();
+TimeSpan sinceMidnight = time.ToTimeSpan(); // 15:02:59.9712
 ```
 
 `FromTimeSpan` needs a time of day: at least zero and less than one day. Otherwise it throws `ArgumentOutOfRangeException`. For an amount of time, use `NeravelDuration` instead.
@@ -121,8 +123,10 @@ You can also combine a date and a time:
 
 ```csharp
 var date = new NeravelDate(2027, NeravelMonth.B, 1);
-date.ToDateTime(new NeravelTime(50, 0, 0));   // 2027-01-15 12:00:00
+date.ToDateTime(new NeravelTime(50, 0, 0));   // 2027-01-15 12:00:00, Unspecified
 ```
+
+This method also takes an optional `DateTimeKind`.
 
 ## Durations
 
@@ -151,5 +155,6 @@ TimeSpan span = duration.ToTimeSpan();                                   // 01:3
 | `NeravelTime` | `TimeOnly` | `ToTimeOnly()`, cast | Yes |
 | `NeravelTime` | `TimeSpan` | `ToTimeSpan()` | Yes |
 | `NeravelDateTime` | `DateTime` | `ToDateTime(kind)`, cast | Yes |
+| `NeravelDate` and `NeravelTime` | `DateTime` | `date.ToDateTime(time, kind)` | Yes |
 | `NeravelDateTime` | `DateTimeOffset` | `ToInstant(zone)` | Yes, but see [Time zones](time-zones.md) |
 | `NeravelDuration` | `TimeSpan` | `ToTimeSpan()`, cast | Yes |

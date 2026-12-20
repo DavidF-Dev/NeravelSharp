@@ -23,6 +23,7 @@
     <Project Path="benchmarks/Neravel.Benchmarks/Neravel.Benchmarks.csproj" />
   </Folder>
   <Folder Name="/src/">
+    <File Path="src/Neravel/PACKAGE.md" />
     <Project Path="src/Neravel/Neravel.csproj" />
   </Folder>
   <Folder Name="/tests/">

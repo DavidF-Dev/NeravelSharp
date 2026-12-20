@@ -30,6 +30,15 @@ Neravel splits the year into 26 lettered months of 14 days, and the day into a m
 | `NeravelDateTime` | A date and time, with no time zone | `2027-B01 500:000` |
 | `NeravelDuration` | An amount of time, in whole ticks | `6.25 nh` |
 | `NeravelMonth` | A month letter, `A` to `Z` | `NeravelMonth.B` |
-| `NeravelClock` | Reads the current date and time in a zone | |
+| `NeravelClock` | Reads the current date and time in a zone | `NeravelClock.System.Now` |
 
-All types live in the `Neravel` namespace.
+Supporting types:
+
+| Type | Use |
+|---|---|
+| `NeravelExtensions` | `ToNeravel()` and `ToNeravelDuration()` on `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly` and `TimeSpan`. |
+| `NeravelMonthExtensions` | `GetLetter()` and `GetSpokenName()` on `NeravelMonth`. |
+| `AmbiguousTimeResolution`, `SkippedTimeResolution` | How `ToInstant` resolves readings around clock changes. |
+| `LocalTimeResolutionException` | Thrown when you ask `ToInstant` to throw for such a reading. |
+
+All of these live in the `Neravel` namespace. The JSON converters live in `Neravel.Serialization`; you only need them for advanced System.Text.Json setups. See [Formatting and parsing](formatting.md).

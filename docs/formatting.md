@@ -1,10 +1,10 @@
 # Formatting and parsing
 
-Every Neravel type formats and parses text. Output is the same on every culture: an `IFormatProvider` argument is accepted, so the types work with standard .NET APIs, but it is ignored.
+Every Neravel type formats and parses text. Output is the same on every culture. Methods that take an `IFormatProvider` accept one, so the types work with standard .NET APIs, but they ignore it.
 
 ## Standard formats
 
-`ToString()` uses the `G` format. A single-character format string is always a standard format.
+`ToString()` uses the `G` format. A null or empty format also means `G`. A format string of one character is always a standard format. Any other single character throws `FormatException`.
 
 ### `NeravelDate`
 
@@ -12,7 +12,7 @@ Every Neravel type formats and parses text. Output is the same on every culture:
 |---|---|---|---|
 | `G` or `s` (default) | `2027-B01` | `2027-Z15` | Sortable. Round-trips. |
 | `d` | `01B27` | `15Z27` | Display form, DDMYY. Does not sort. |
-| `L` | `B · Bernal` | `Z · Zyra` | Month letter and spoken name. |
+| `L` | `B · Bernal` | `Z · Zyra` | Month letter and spoken name. Format only: it cannot be parsed. |
 
 ### `NeravelTime`
 
@@ -35,14 +35,20 @@ All forms punctuate the same six digits of the tick of the day.
 
 ### `NeravelDuration`
 
-| Format | 62,500 ticks | Notes |
-|---|---|---|
-| `G` (default) | `6.25 nh` | Shortest exact decimal. Round-trips. |
-| `m` | `625 nmin` | Neravel minutes. |
-| `t` | `62500 ticks` | Ticks. |
-| `P` | `6.25%` | Share of a day. |
+Each format writes the shortest exact decimal, with a minus sign when the duration is negative. Nothing is rounded or truncated.
 
-Durations have no day component. Anything longer than a day is shown as a total in Neravel hours: one and a half days is `150 nh`.
+| Format | 62,500 ticks | 1.5 days | −6.25 nh | 1 tick | Notes |
+|---|---|---|---|---|---|
+| `G` (default) | `6.25 nh` | `150 nh` | `-6.25 nh` | `0.0001 nh` | Neravel hours. Round-trips. |
+| `m` | `625 nmin` | `15000 nmin` | `-625 nmin` | `0.01 nmin` | Neravel minutes. |
+| `t` | `62500 ticks` | `1500000 ticks` | `-62500 ticks` | `1 ticks` | Ticks. |
+| `P` | `6.25%` | `150%` | `-6.25%` | `0.0001%` | Share of a day. |
+
+Durations have no day component. Anything longer than a day is shown as a total, so one and a half days is `150 nh`.
+
+The duration `P` format is exact, unlike the time `P` format, which truncates to two decimals. A third of a day is `33.3333%`.
+
+Durations have no custom patterns. A format of more than one character throws `FormatException`.
 
 ## Using formats
 
@@ -55,7 +61,7 @@ $"{date:d} at {time:h}";       // 01B27 at 62:50
 string.Format("{0:P}", time);  // 62.50%
 ```
 
-For hot paths, `TryFormat` writes into a span and does not allocate:
+For hot paths, `TryFormat` writes into a span and does not allocate. It returns `false` if the span is too small:
 
 ```csharp
 Span<char> buffer = stackalloc char[16];
@@ -65,9 +71,11 @@ if (time.TryFormat(buffer, out int written, "G", null))
 }
 ```
 
-UTF-8 output works the same way with a `Span<byte>`.
+UTF-8 output works the same way with a `Span<byte>`. An invalid format throws `FormatException` from `ToString` and `TryFormat` alike.
 
 ## Custom patterns
+
+A format of two or more characters is a custom pattern. Dates, times and date-times have them. Durations do not.
 
 ### Dates
 
@@ -79,8 +87,6 @@ UTF-8 output works the same way with a `Span<byte>`.
 | `MMMM` | Spoken month name | `Bernal` |
 | `dd` | Two-digit day | `01` |
 | `d` | Day without padding | `1` |
-| `'text'` | Literal text | |
-| `\x` | Literal character `x` | |
 
 Threshold days use the name of month Z: `MMMM` gives `Zyra` for `Z15` and `Z16`.
 
@@ -90,17 +96,13 @@ date.ToString("dd.M.yyyy");       // 01.B.2027
 date.ToString("'Day' d 'of' M");  // Day 1 of B
 ```
 
-Quote any text that contains letters, so they are not read as tokens.
-
 ### Times
 
 | Token | Meaning | 627,083 ticks |
 |---|---|---|
-| `hh` | Neravel hours | `62` |
-| `mm` | Neravel minutes | `70` |
-| `tt` | Ticks within the minute | `83` |
-
-Literal text uses the same rules as dates.
+| `hh` | Neravel hours, two digits | `62` |
+| `mm` | Neravel minutes, two digits | `70` |
+| `tt` | Ticks within the minute, two digits | `83` |
 
 ```csharp
 var time = new NeravelTime(62, 70, 83);
@@ -114,14 +116,30 @@ A `NeravelDateTime` pattern can use the date tokens and the time tokens together
 
 ```csharp
 var reading = new NeravelDateTime(date, time);
-reading.ToString("yyyy-Mdd hh:mm");   // 2027-B01 62:70
+reading.ToString("yyyy-Mdd hh:mm");              // 2027-B01 62:70
+reading.ToString("dd MMMM yyyy, hh:mm:tt");      // 01 Bernal 2027, 62:70:83
+```
+
+### Literal text and invalid patterns
+
+- Text in single quotes is copied as it is: `'Day'`.
+- A backslash copies the next character: `\D`.
+- Any character that is not an ASCII letter is copied as it is: spaces, digits, punctuation, `·`.
+- Any other run of letters is invalid and throws `FormatException`. `MMM`, `ddd` and an unquoted `Day` all fail.
+- A date pattern cannot use time tokens, and a time pattern cannot use date tokens. Both throw `FormatException`.
+- An unclosed quote or a trailing backslash throws `FormatException`.
+
+```csharp
+date.ToString(@"\D\a\y d");       // Day 1
+date.ToString("d·M·yyyy");        // 1·B·2027
+date.ToString("Day d of M");      // throws FormatException
 ```
 
 ## Parsing
 
 ### The standard form
 
-`Parse` and `TryParse` accept the `G` form of each type, exactly. No surrounding whitespace is allowed.
+`Parse` and `TryParse` accept only the `G` form of each type. Text must match it exactly.
 
 ```csharp
 NeravelDate.Parse("2027-B01");
@@ -129,38 +147,73 @@ NeravelTime.Parse("625:000");
 NeravelDateTime.Parse("2027-B01 500:000");
 NeravelDuration.Parse("6.25 nh");
 
-if (NeravelDate.TryParse("2027-Z16", out var threshold)) { }  // false: 2027 is not a leap year
+NeravelDate.TryParse("2027-Z16", out var threshold);  // false: 2027 is not a leap year
+NeravelDate.TryParse("2028-Z16", out threshold);      // true
 ```
 
-`Parse` throws `FormatException` for text it cannot read. `TryParse` returns `false`.
+`Parse` throws `FormatException` for text it cannot read. `TryParse` returns `false`. Both also accept UTF-8 bytes.
 
 Parsing is strict:
 
+- No surrounding whitespace. `" 2027-B01"` fails.
 - Month letters are upper case. `2027-b01` fails.
 - Threshold days are checked against the year. `2028-Z16` succeeds; `2027-Z16` fails.
-- Digits are invariant ASCII digits.
+- Digits are ASCII digits.
+- Other forms, such as `01B27` or `625 nmin`, need `ParseExact`.
+
+A duration may start with a minus sign, such as `-6.25 nh`. A plus sign is not allowed. A decimal point needs digits on both sides. The number may have up to four decimal places in `G` and `P`, two in `m`, and none in `t`: no more than whole ticks need.
 
 ### Other formats
 
-`ParseExact` and `TryParseExact` take any standard format or custom pattern:
+`ParseExact` and `TryParseExact` take a standard format or a custom pattern. An empty format means `G`.
 
 ```csharp
-NeravelTime.ParseExact("62:50:00", "H");            // 625:000
-NeravelDate.ParseExact("01.B.2027", "dd.M.yyyy");   // 2027-B01
+NeravelTime.ParseExact("62:50:00", "H");              // 625:000
+NeravelDate.ParseExact("01.B.2027", "dd.M.yyyy");     // 2027-B01
+NeravelDate.ParseExact("01 Bernal 2027", "dd MMMM yyyy"); // 2027-B01
+NeravelDuration.ParseExact("625 nmin", "m");          // 6.25 nh
 ```
 
-Formats that leave out the last digits, such as `P` and `h` for times, cannot recover them.
+`TryParseExact` returns `false` if the format is invalid or the text does not match.
+
+The rules for custom patterns:
+
+- A date pattern must contain a year, a month and a day. Otherwise the format is invalid.
+- A date-time pattern must contain a year, a month and a day too. Missing hours, minutes or ticks are zero.
+- A time pattern treats missing hours, minutes or ticks as zero.
+- If a field appears twice, both must agree. `M` and `MMMM` must name the same month; `yyyy` and `yy` must give the same year.
+- `d` reads one or two digits. `dd`, `hh`, `mm` and `tt` need exactly two.
+- Month letters and names are case-sensitive: `B` and `Bernal`, not `b` or `bernal`.
+- `L` is format only. Parsing with it throws `FormatException`.
+
+```csharp
+NeravelDate.ParseExact("12.B.2027", "d.M.yyyy");             // 2027-B12
+NeravelDateTime.ParseExact("2027-B01", "yyyy-Mdd");          // 2027-B01 000:000
+NeravelTime.ParseExact("62h", "hh'h'");                      // 620:000
+```
+
+Formats that leave out the last digits cannot recover them. For times, `P` and `h` give the first tick of the Neravel minute:
+
+```csharp
+NeravelTime.ParseExact("62.70%", "P");   // 627:000
+NeravelTime.ParseExact("62:70", "h");    // 627:000
+```
 
 ### Two-digit years
 
-A two-digit year needs a century rule. When a format contains `yy` but not `yyyy`, such as the display format `d`, pass `twoDigitYearMax`. The year is taken from the hundred years that end at `twoDigitYearMax`:
+A two-digit year needs a century rule. When a format has `yy` but not `yyyy`, pass `twoDigitYearMax`. This applies to the display format `d` too. `NeravelDate` and `NeravelDateTime` have these overloads.
+
+The year is taken from the hundred years that end at `twoDigitYearMax`. With 2049, `50` is 1950 and `49` is 2049:
 
 ```csharp
 NeravelDate.ParseExact("14A27", "d", twoDigitYearMax: 2049);  // 2027-A14
 NeravelDate.ParseExact("14A72", "d", twoDigitYearMax: 2049);  // 1972-A14
+NeravelDateTime.ParseExact("01B27 500:000", "d", 2049);       // 2027-B01 500:000
 ```
 
-Without `twoDigitYearMax`, such a format cannot be parsed. Prefer the sortable form for anything you store.
+Without `twoDigitYearMax`, such a format cannot be parsed. `ParseExact` throws `FormatException` and `TryParseExact` returns `false`. When the format has `yyyy`, `twoDigitYearMax` is ignored. A `twoDigitYearMax` outside 1 to 9999 throws `ArgumentOutOfRangeException`, from `TryParseExact` too.
+
+Prefer the sortable form for anything you store.
 
 ## JSON
 
@@ -180,7 +233,30 @@ string json = JsonSerializer.Serialize(meeting);
 var back = JsonSerializer.Deserialize<Meeting>(json);
 ```
 
-Reading JSON uses the same strict rules as `Parse`.
+The values also work as dictionary keys:
+
+```csharp
+JsonSerializer.Serialize(new Dictionary<NeravelDate, int> { [meeting.Day] = 1 });
+// {"2027-B01":1}
+```
+
+Reading JSON uses the same strict rules as `Parse`. A value that is not a string, or not in the `G` format, throws `JsonException`.
+
+### Source generation and AOT
+
+The converters are public classes in the `Neravel.Serialization` namespace: `NeravelDateJsonConverter`, `NeravelTimeJsonConverter`, `NeravelDateTimeJsonConverter` and `NeravelDurationJsonConverter`. The source generator finds them through the attribute on each type, so a `JsonSerializerContext` needs no extra setup:
+
+```csharp
+[JsonSerializable(typeof(Meeting))]
+internal partial class AppJsonContext : JsonSerializerContext
+{
+}
+
+string json = JsonSerializer.Serialize(meeting, AppJsonContext.Default.Meeting);
+var back = JsonSerializer.Deserialize(json, AppJsonContext.Default.Meeting);
+```
+
+You can also add a converter to `JsonSerializerOptions.Converters` yourself, but there is no need.
 
 ## Type converters
 
@@ -209,5 +285,8 @@ You can also call a converter directly:
 
 ```csharp
 var converter = TypeDescriptor.GetConverter(typeof(NeravelTime));
-var time = (NeravelTime)converter.ConvertFromInvariantString("350:000")!;
+var time = (NeravelTime)converter.ConvertFromInvariantString("350:000")!;  // 350:000
+converter.ConvertToInvariantString(time);                                  // "350:000"
 ```
+
+A type converter reads the `G` form, like `Parse`, but it ignores surrounding whitespace, as the .NET converters do. `" 350:000 "` reads as `350:000`. Text it cannot read throws `FormatException`.

@@ -94,10 +94,16 @@ try
 catch (LocalTimeResolutionException ex)
 {
     // ex.LocalDateTime  2025-G05 100:000
-    // ex.Zone           Europe/Madrid
+    // ex.Zone?.Id       Europe/Madrid
     // ex.IsSkippedTime  true (false for a fold)
 }
 ```
+
+The message gives the civil time and the zone, for example: "The local time 2025-03-30T02:24:00.000 does not occur in time zone 'Europe/Madrid' because the clocks went forward."
+
+`Zone` is nullable, because the exception also has the standard constructors that take only a message. `ToInstant` always sets it.
+
+`ToInstant` throws `ArgumentOutOfRangeException` if an option is not a defined enum value, or if the instant is outside the range of `DateTimeOffset`.
 
 ## Keep the instant
 
