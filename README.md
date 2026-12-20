@@ -9,7 +9,27 @@ Dates, times and durations in the Neravel system.
 
 The library converts to and from `DateTime`, `DateOnly`, `TimeOnly` and `DateTimeOffset`, formats and parses Neravel text such as `2027-B01 500:000`, and reads the clock in any time zone.
 
-**Status:** in development. The agreed design is in [docs/design.md](docs/design.md).
+## Quick start
+
+```powershell
+dotnet add package Neravel
+```
+
+```csharp
+using Neravel;
+
+var reading = new DateTime(2027, 1, 15, 15, 3, 0).ToNeravel();
+Console.WriteLine(reading);               // 2027-B01 627:083
+Console.WriteLine(reading.ToString("d")); // 01B27 627:083
+
+var now = NeravelClock.System.Now;        // the current reading in the local time zone
+```
+
+## Documentation
+
+Start with [Getting started](docs/getting-started.md), or see the [documentation index](docs/README.md).
+
+**Status:** in development.
 
 ## Requirements
 
