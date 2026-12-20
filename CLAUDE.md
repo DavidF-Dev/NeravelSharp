@@ -1,12 +1,13 @@
 # NeravelSharp
 
-A C# library for dates, times and durations in the Neravel system. The agreed design is [docs/design.md](docs/design.md): it is the source of truth for behaviour and public API. Reference documents are in `reference/`.
+A C# library for dates, times and durations in the Neravel system. The agreed design is [docs/design.md](docs/design.md): it is the source of truth for behaviour and public API. The Neravel rules are summarised in [docs/specification.md](docs/specification.md).
 
 ## Working rules
 
 - Do not use superpowers skills.
 - Follow `docs/design.md`. If a change departs from it, raise it first, then update the design document in the same change.
-- Where `docs/design.md` is silent, follow the reference implementation in `reference/Neravel Calendar_files/time_qbs4.js`.
+- Where `docs/design.md` is silent, follow [docs/specification.md](docs/specification.md).
+- A local, untracked `reference/` folder may hold the original source documents. Never commit it, and never link to it from tracked files.
 
 ## Git
 
@@ -25,7 +26,7 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 - Validate once, at construction and in factory methods. Internal paths trust validated values.
 - Throw as the BCL does: `ArgumentOutOfRangeException` for bad values, `FormatException` for bad text, `OverflowException` for duration overflow.
 - Never name a Neravel tick property `Ticks`: use `Tick`, `TickOfDay` or `TotalTicks`, so it cannot be confused with .NET ticks.
-- File-scoped namespaces, one public type per file, file name matches the type.
+- File-scoped namespaces, one public type per file, file name matches the type. A large type may be split into partial files named `Type.Aspect.cs` (for example `NeravelDate.Formatting.cs`).
 
 ## Comments
 
@@ -38,7 +39,7 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 
 - xUnit v3 in `tests/Neravel.Tests`. Tests run on both target frameworks.
 - Prefer exhaustive checks over sampling where feasible (for example, every day of the 400-year Gregorian cycle).
-- Golden values from the reference implementation and the research note are test data, not re-derived in the test.
+- Golden values from the reference implementation and the research note are test data (`tests/Neravel.Tests/Data/`), not re-derived in the test.
 - Test names describe behaviour: `AddMonths_FromThresholdDay_ClampsToDay14`.
 
 ## Documentation
