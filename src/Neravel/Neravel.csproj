@@ -11,6 +11,11 @@
     <IsPackable>true</IsPackable>
     <PackageId>Neravel</PackageId>
     <Version>0.1.0</Version>
+    <Authors>David F Dev</Authors>
+    <Copyright>Copyright (c) 2026 David F Dev</Copyright>
+    <PackageProjectUrl>https://github.com/DavidF-Dev/NeravelSharp</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/DavidF-Dev/NeravelSharp.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <Description>Dates, times and durations in the Neravel system: 26 fourteen-day months and a clock of a million ticks a day.</Description>
     <PackageTags>neravel;calendar;time;date;decimal-time</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -18,6 +23,12 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" PrivateAssets="all" />
+    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
+    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
+  </ItemGroup>
 
   <ItemGroup>
     <None Include="PACKAGE.md" Pack="true" PackagePath="\" />

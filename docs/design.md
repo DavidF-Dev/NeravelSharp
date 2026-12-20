@@ -297,6 +297,7 @@ A token is a run of one repeated ASCII letter. Any run other than those listed (
 - Deterministic builds, SourceLink, symbol packages, `GenerateDocumentationFile`.
 - XML documentation on every public member, written briefly: what it does, units, and when it throws. No restatement of the signature.
 - Comments in the implementation only where the reason is not obvious from the code (for example, why a tick floors). No change logs or narrative in comments.
+- The public API is tracked with PublicApiAnalyzers (`PublicAPI.Shipped.txt`, `PublicAPI.Unshipped.txt`). Until 1.0 everything is unshipped.
 - Central package management (`Directory.Packages.props`) and shared build settings (`Directory.Build.props`), plus `.editorconfig` and `global.json`.
 
 ## Repository layout

@@ -1,0 +1,330 @@
+#nullable enable
+const Neravel.NeravelDuration.BclTicksPerTick = 864000 -> long
+const Neravel.NeravelDuration.TicksPerDay = 1000000 -> long
+const Neravel.NeravelDuration.TicksPerHour = 10000 -> long
+const Neravel.NeravelDuration.TicksPerMinute = 100 -> long
+Neravel.AmbiguousTimeResolution
+Neravel.AmbiguousTimeResolution.Earlier = 0 -> Neravel.AmbiguousTimeResolution
+Neravel.AmbiguousTimeResolution.Later = 1 -> Neravel.AmbiguousTimeResolution
+Neravel.AmbiguousTimeResolution.Throw = 2 -> Neravel.AmbiguousTimeResolution
+Neravel.LocalTimeResolutionException
+Neravel.LocalTimeResolutionException.IsSkippedTime.get -> bool
+Neravel.LocalTimeResolutionException.LocalDateTime.get -> Neravel.NeravelDateTime
+Neravel.LocalTimeResolutionException.LocalTimeResolutionException() -> void
+Neravel.LocalTimeResolutionException.LocalTimeResolutionException(Neravel.NeravelDateTime localDateTime, System.TimeZoneInfo! zone, bool isSkippedTime) -> void
+Neravel.LocalTimeResolutionException.LocalTimeResolutionException(string? message) -> void
+Neravel.LocalTimeResolutionException.LocalTimeResolutionException(string? message, System.Exception? innerException) -> void
+Neravel.LocalTimeResolutionException.Zone.get -> System.TimeZoneInfo?
+Neravel.NeravelClock
+Neravel.NeravelClock.NeravelClock(System.TimeProvider! timeProvider, System.TimeZoneInfo! zone) -> void
+Neravel.NeravelClock.Now.get -> Neravel.NeravelDateTime
+Neravel.NeravelClock.TimeOfDay.get -> Neravel.NeravelTime
+Neravel.NeravelClock.Today.get -> Neravel.NeravelDate
+Neravel.NeravelClock.Zone.get -> System.TimeZoneInfo!
+Neravel.NeravelDate
+Neravel.NeravelDate.AddDays(int days) -> Neravel.NeravelDate
+Neravel.NeravelDate.AddMonths(int months) -> Neravel.NeravelDate
+Neravel.NeravelDate.AddYears(int years) -> Neravel.NeravelDate
+Neravel.NeravelDate.CompareTo(Neravel.NeravelDate other) -> int
+Neravel.NeravelDate.CompareTo(object? obj) -> int
+Neravel.NeravelDate.Day.get -> int
+Neravel.NeravelDate.DayNumber.get -> int
+Neravel.NeravelDate.DayOfWeek.get -> System.DayOfWeek
+Neravel.NeravelDate.DayOfYear.get -> int
+Neravel.NeravelDate.Deconstruct(out int year, out Neravel.NeravelMonth month, out int day) -> void
+Neravel.NeravelDate.Equals(Neravel.NeravelDate other) -> bool
+Neravel.NeravelDate.IsThreshold.get -> bool
+Neravel.NeravelDate.Month.get -> Neravel.NeravelMonth
+Neravel.NeravelDate.NeravelDate() -> void
+Neravel.NeravelDate.NeravelDate(int year, Neravel.NeravelMonth month, int day) -> void
+Neravel.NeravelDate.ToDateOnly() -> System.DateOnly
+Neravel.NeravelDate.ToDateTime(Neravel.NeravelTime time, System.DateTimeKind kind = System.DateTimeKind.Unspecified) -> System.DateTime
+Neravel.NeravelDate.ToFirstOfMonth() -> Neravel.NeravelDate
+Neravel.NeravelDate.ToString(string? format) -> string!
+Neravel.NeravelDate.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Neravel.NeravelDate.TryFormat(System.Span<byte> utf8Destination, out int bytesWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelDate.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelDate.Year.get -> int
+Neravel.NeravelDateTime
+Neravel.NeravelDateTime.Add(Neravel.NeravelDuration duration) -> Neravel.NeravelDateTime
+Neravel.NeravelDateTime.AddDays(int days) -> Neravel.NeravelDateTime
+Neravel.NeravelDateTime.AddMonths(int months) -> Neravel.NeravelDateTime
+Neravel.NeravelDateTime.AddYears(int years) -> Neravel.NeravelDateTime
+Neravel.NeravelDateTime.CompareTo(Neravel.NeravelDateTime other) -> int
+Neravel.NeravelDateTime.CompareTo(object? obj) -> int
+Neravel.NeravelDateTime.Date.get -> Neravel.NeravelDate
+Neravel.NeravelDateTime.Day.get -> int
+Neravel.NeravelDateTime.DayOfWeek.get -> System.DayOfWeek
+Neravel.NeravelDateTime.DayOfYear.get -> int
+Neravel.NeravelDateTime.Deconstruct(out Neravel.NeravelDate date, out Neravel.NeravelTime time) -> void
+Neravel.NeravelDateTime.Equals(Neravel.NeravelDateTime other) -> bool
+Neravel.NeravelDateTime.Hour.get -> int
+Neravel.NeravelDateTime.IsThreshold.get -> bool
+Neravel.NeravelDateTime.Minute.get -> int
+Neravel.NeravelDateTime.Month.get -> Neravel.NeravelMonth
+Neravel.NeravelDateTime.NeravelDateTime() -> void
+Neravel.NeravelDateTime.NeravelDateTime(Neravel.NeravelDate date, Neravel.NeravelTime time) -> void
+Neravel.NeravelDateTime.Tick.get -> int
+Neravel.NeravelDateTime.TickOfDay.get -> int
+Neravel.NeravelDateTime.Time.get -> Neravel.NeravelTime
+Neravel.NeravelDateTime.ToDateTime(System.DateTimeKind kind = System.DateTimeKind.Unspecified) -> System.DateTime
+Neravel.NeravelDateTime.ToInstant(System.TimeZoneInfo! zone, Neravel.AmbiguousTimeResolution ambiguous = Neravel.AmbiguousTimeResolution.Earlier, Neravel.SkippedTimeResolution skipped = Neravel.SkippedTimeResolution.ShiftForward) -> System.DateTimeOffset
+Neravel.NeravelDateTime.ToString(string? format) -> string!
+Neravel.NeravelDateTime.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Neravel.NeravelDateTime.TryFormat(System.Span<byte> utf8Destination, out int bytesWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelDateTime.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelDateTime.Year.get -> int
+Neravel.NeravelDuration
+Neravel.NeravelDuration.Abs() -> Neravel.NeravelDuration
+Neravel.NeravelDuration.CompareTo(Neravel.NeravelDuration other) -> int
+Neravel.NeravelDuration.CompareTo(object? obj) -> int
+Neravel.NeravelDuration.Equals(Neravel.NeravelDuration other) -> bool
+Neravel.NeravelDuration.NeravelDuration() -> void
+Neravel.NeravelDuration.ToString(string? format) -> string!
+Neravel.NeravelDuration.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Neravel.NeravelDuration.TotalDays.get -> decimal
+Neravel.NeravelDuration.TotalHours.get -> decimal
+Neravel.NeravelDuration.TotalMinutes.get -> decimal
+Neravel.NeravelDuration.TotalTicks.get -> long
+Neravel.NeravelDuration.ToTimeSpan() -> System.TimeSpan
+Neravel.NeravelDuration.TryFormat(System.Span<byte> utf8Destination, out int bytesWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelDuration.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelExtensions
+Neravel.NeravelMonth
+Neravel.NeravelMonth.A = 0 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.B = 1 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.C = 2 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.D = 3 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.E = 4 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.F = 5 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.G = 6 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.H = 7 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.I = 8 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.J = 9 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.K = 10 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.L = 11 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.M = 12 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.N = 13 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.O = 14 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.P = 15 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.Q = 16 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.R = 17 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.S = 18 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.T = 19 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.U = 20 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.V = 21 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.W = 22 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.X = 23 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.Y = 24 -> Neravel.NeravelMonth
+Neravel.NeravelMonth.Z = 25 -> Neravel.NeravelMonth
+Neravel.NeravelMonthExtensions
+Neravel.NeravelTime
+Neravel.NeravelTime.Add(Neravel.NeravelDuration duration) -> Neravel.NeravelTime
+Neravel.NeravelTime.Add(Neravel.NeravelDuration duration, out int wrappedDays) -> Neravel.NeravelTime
+Neravel.NeravelTime.CompareTo(Neravel.NeravelTime other) -> int
+Neravel.NeravelTime.CompareTo(object? obj) -> int
+Neravel.NeravelTime.Deconstruct(out int hour, out int minute, out int tick) -> void
+Neravel.NeravelTime.Equals(Neravel.NeravelTime other) -> bool
+Neravel.NeravelTime.Hour.get -> int
+Neravel.NeravelTime.Minute.get -> int
+Neravel.NeravelTime.NeravelTime() -> void
+Neravel.NeravelTime.NeravelTime(int hour, int minute, int tick) -> void
+Neravel.NeravelTime.Percent.get -> decimal
+Neravel.NeravelTime.Tick.get -> int
+Neravel.NeravelTime.TickOfDay.get -> int
+Neravel.NeravelTime.ToString(string? format) -> string!
+Neravel.NeravelTime.ToString(string? format, System.IFormatProvider? formatProvider) -> string!
+Neravel.NeravelTime.ToTimeOnly() -> System.TimeOnly
+Neravel.NeravelTime.ToTimeSpan() -> System.TimeSpan
+Neravel.NeravelTime.TryFormat(System.Span<byte> utf8Destination, out int bytesWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.NeravelTime.TryFormat(System.Span<char> destination, out int charsWritten, System.ReadOnlySpan<char> format = default(System.ReadOnlySpan<char>), System.IFormatProvider? provider = null) -> bool
+Neravel.Serialization.NeravelDateJsonConverter
+Neravel.Serialization.NeravelDateJsonConverter.NeravelDateJsonConverter() -> void
+Neravel.Serialization.NeravelDateTimeJsonConverter
+Neravel.Serialization.NeravelDateTimeJsonConverter.NeravelDateTimeJsonConverter() -> void
+Neravel.Serialization.NeravelDurationJsonConverter
+Neravel.Serialization.NeravelDurationJsonConverter.NeravelDurationJsonConverter() -> void
+Neravel.Serialization.NeravelTimeJsonConverter
+Neravel.Serialization.NeravelTimeJsonConverter.NeravelTimeJsonConverter() -> void
+Neravel.SkippedTimeResolution
+Neravel.SkippedTimeResolution.ShiftForward = 0 -> Neravel.SkippedTimeResolution
+Neravel.SkippedTimeResolution.Throw = 1 -> Neravel.SkippedTimeResolution
+override Neravel.NeravelDate.Equals(object? obj) -> bool
+override Neravel.NeravelDate.GetHashCode() -> int
+override Neravel.NeravelDate.ToString() -> string!
+override Neravel.NeravelDateTime.Equals(object? obj) -> bool
+override Neravel.NeravelDateTime.GetHashCode() -> int
+override Neravel.NeravelDateTime.ToString() -> string!
+override Neravel.NeravelDuration.Equals(object? obj) -> bool
+override Neravel.NeravelDuration.GetHashCode() -> int
+override Neravel.NeravelDuration.ToString() -> string!
+override Neravel.NeravelTime.Equals(object? obj) -> bool
+override Neravel.NeravelTime.GetHashCode() -> int
+override Neravel.NeravelTime.ToString() -> string!
+override Neravel.Serialization.NeravelDateJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDate
+override Neravel.Serialization.NeravelDateJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDate
+override Neravel.Serialization.NeravelDateJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDate value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelDateJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDate value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelDateTimeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDateTime
+override Neravel.Serialization.NeravelDateTimeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDateTime
+override Neravel.Serialization.NeravelDateTimeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDateTime value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelDateTimeJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDateTime value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelDurationJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDuration
+override Neravel.Serialization.NeravelDurationJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelDuration
+override Neravel.Serialization.NeravelDurationJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDuration value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelDurationJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelDuration value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelTimeJsonConverter.Read(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelTime
+override Neravel.Serialization.NeravelTimeJsonConverter.ReadAsPropertyName(ref System.Text.Json.Utf8JsonReader reader, System.Type! typeToConvert, System.Text.Json.JsonSerializerOptions! options) -> Neravel.NeravelTime
+override Neravel.Serialization.NeravelTimeJsonConverter.Write(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelTime value, System.Text.Json.JsonSerializerOptions! options) -> void
+override Neravel.Serialization.NeravelTimeJsonConverter.WriteAsPropertyName(System.Text.Json.Utf8JsonWriter! writer, Neravel.NeravelTime value, System.Text.Json.JsonSerializerOptions! options) -> void
+static Neravel.NeravelClock.System.get -> Neravel.NeravelClock!
+static Neravel.NeravelDate.DaysBetween(Neravel.NeravelDate start, Neravel.NeravelDate end) -> int
+static Neravel.NeravelDate.DaysInMonth(int year, Neravel.NeravelMonth month) -> int
+static Neravel.NeravelDate.explicit operator Neravel.NeravelDate(System.DateOnly date) -> Neravel.NeravelDate
+static Neravel.NeravelDate.explicit operator System.DateOnly(Neravel.NeravelDate date) -> System.DateOnly
+static Neravel.NeravelDate.FromDateOnly(System.DateOnly date) -> Neravel.NeravelDate
+static Neravel.NeravelDate.FromDateTime(System.DateTime dateTime) -> Neravel.NeravelDate
+static Neravel.NeravelDate.FromDayNumber(int dayNumber) -> Neravel.NeravelDate
+static Neravel.NeravelDate.FromDayOfYear(int year, int dayOfYear) -> Neravel.NeravelDate
+static Neravel.NeravelDate.MaxValue.get -> Neravel.NeravelDate
+static Neravel.NeravelDate.MinValue.get -> Neravel.NeravelDate
+static Neravel.NeravelDate.operator !=(Neravel.NeravelDate left, Neravel.NeravelDate right) -> bool
+static Neravel.NeravelDate.operator <(Neravel.NeravelDate left, Neravel.NeravelDate right) -> bool
+static Neravel.NeravelDate.operator <=(Neravel.NeravelDate left, Neravel.NeravelDate right) -> bool
+static Neravel.NeravelDate.operator ==(Neravel.NeravelDate left, Neravel.NeravelDate right) -> bool
+static Neravel.NeravelDate.operator >(Neravel.NeravelDate left, Neravel.NeravelDate right) -> bool
+static Neravel.NeravelDate.operator >=(Neravel.NeravelDate left, Neravel.NeravelDate right) -> bool
+static Neravel.NeravelDate.Parse(string! s) -> Neravel.NeravelDate
+static Neravel.NeravelDate.Parse(string! s, System.IFormatProvider? provider) -> Neravel.NeravelDate
+static Neravel.NeravelDate.Parse(System.ReadOnlySpan<byte> utf8Text) -> Neravel.NeravelDate
+static Neravel.NeravelDate.Parse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider) -> Neravel.NeravelDate
+static Neravel.NeravelDate.Parse(System.ReadOnlySpan<char> s) -> Neravel.NeravelDate
+static Neravel.NeravelDate.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Neravel.NeravelDate
+static Neravel.NeravelDate.ParseExact(string! s, string! format) -> Neravel.NeravelDate
+static Neravel.NeravelDate.ParseExact(string! s, string! format, int twoDigitYearMax) -> Neravel.NeravelDate
+static Neravel.NeravelDate.ParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format) -> Neravel.NeravelDate
+static Neravel.NeravelDate.ParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, int twoDigitYearMax) -> Neravel.NeravelDate
+static Neravel.NeravelDate.ThresholdDays(int year) -> int
+static Neravel.NeravelDate.TryParse(string? s, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParse(string? s, System.IFormatProvider? provider, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParse(System.ReadOnlySpan<byte> utf8Text, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParse(System.ReadOnlySpan<char> s, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParseExact(string? s, string? format, int twoDigitYearMax, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParseExact(string? s, string? format, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, int twoDigitYearMax, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDateTime.explicit operator Neravel.NeravelDateTime(System.DateTime dateTime) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.explicit operator System.DateTime(Neravel.NeravelDateTime dateTime) -> System.DateTime
+static Neravel.NeravelDateTime.FromDateTime(System.DateTime dateTime) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.FromInstant(System.DateTimeOffset instant, System.TimeZoneInfo! zone) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.MaxValue.get -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.MinValue.get -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.operator !=(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> bool
+static Neravel.NeravelDateTime.operator +(Neravel.NeravelDateTime value, Neravel.NeravelDuration duration) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.operator -(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> Neravel.NeravelDuration
+static Neravel.NeravelDateTime.operator -(Neravel.NeravelDateTime value, Neravel.NeravelDuration duration) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.operator <(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> bool
+static Neravel.NeravelDateTime.operator <=(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> bool
+static Neravel.NeravelDateTime.operator ==(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> bool
+static Neravel.NeravelDateTime.operator >(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> bool
+static Neravel.NeravelDateTime.operator >=(Neravel.NeravelDateTime left, Neravel.NeravelDateTime right) -> bool
+static Neravel.NeravelDateTime.Parse(string! s) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.Parse(string! s, System.IFormatProvider? provider) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.Parse(System.ReadOnlySpan<byte> utf8Text) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.Parse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.Parse(System.ReadOnlySpan<char> s) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.ParseExact(string! s, string! format) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.ParseExact(string! s, string! format, int twoDigitYearMax) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.ParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.ParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, int twoDigitYearMax) -> Neravel.NeravelDateTime
+static Neravel.NeravelDateTime.TryParse(string? s, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParse(string? s, System.IFormatProvider? provider, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParse(System.ReadOnlySpan<byte> utf8Text, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParse(System.ReadOnlySpan<char> s, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParseExact(string? s, string? format, int twoDigitYearMax, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParseExact(string? s, string? format, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, int twoDigitYearMax, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDateTime.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, out Neravel.NeravelDateTime result) -> bool
+static Neravel.NeravelDuration.explicit operator Neravel.NeravelDuration(System.TimeSpan timeSpan) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.explicit operator System.TimeSpan(Neravel.NeravelDuration duration) -> System.TimeSpan
+static Neravel.NeravelDuration.FromDays(decimal days) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.FromHours(decimal hours) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.FromMinutes(decimal minutes) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.FromTicks(long ticks) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.FromTimeSpan(System.TimeSpan timeSpan) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.MaxValue.get -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.MinValue.get -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator !=(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> bool
+static Neravel.NeravelDuration.operator *(long factor, Neravel.NeravelDuration duration) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator *(Neravel.NeravelDuration duration, long factor) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator +(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator -(Neravel.NeravelDuration duration) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator -(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator /(Neravel.NeravelDuration duration, long divisor) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.operator /(Neravel.NeravelDuration duration, Neravel.NeravelDuration divisor) -> decimal
+static Neravel.NeravelDuration.operator <(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> bool
+static Neravel.NeravelDuration.operator <=(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> bool
+static Neravel.NeravelDuration.operator ==(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> bool
+static Neravel.NeravelDuration.operator >(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> bool
+static Neravel.NeravelDuration.operator >=(Neravel.NeravelDuration left, Neravel.NeravelDuration right) -> bool
+static Neravel.NeravelDuration.Parse(string! s) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.Parse(string! s, System.IFormatProvider? provider) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.Parse(System.ReadOnlySpan<byte> utf8Text) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.Parse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.Parse(System.ReadOnlySpan<char> s) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.ParseExact(string! s, string! format) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.ParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format) -> Neravel.NeravelDuration
+static Neravel.NeravelDuration.TryParse(string? s, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParse(string? s, System.IFormatProvider? provider, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParse(System.ReadOnlySpan<byte> utf8Text, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParse(System.ReadOnlySpan<char> s, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParseExact(string? s, string? format, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, out Neravel.NeravelDuration result) -> bool
+static Neravel.NeravelDuration.Zero.get -> Neravel.NeravelDuration
+static Neravel.NeravelExtensions.ToNeravel(this System.DateOnly date) -> Neravel.NeravelDate
+static Neravel.NeravelExtensions.ToNeravel(this System.DateTime dateTime) -> Neravel.NeravelDateTime
+static Neravel.NeravelExtensions.ToNeravel(this System.DateTime dateTime, System.TimeZoneInfo! zone) -> Neravel.NeravelDateTime
+static Neravel.NeravelExtensions.ToNeravel(this System.DateTimeOffset dateTimeOffset) -> Neravel.NeravelDateTime
+static Neravel.NeravelExtensions.ToNeravel(this System.DateTimeOffset dateTimeOffset, System.TimeZoneInfo! zone) -> Neravel.NeravelDateTime
+static Neravel.NeravelExtensions.ToNeravel(this System.TimeOnly time) -> Neravel.NeravelTime
+static Neravel.NeravelExtensions.ToNeravelDuration(this System.TimeSpan timeSpan) -> Neravel.NeravelDuration
+static Neravel.NeravelMonthExtensions.GetLetter(this Neravel.NeravelMonth month) -> char
+static Neravel.NeravelMonthExtensions.GetSpokenName(this Neravel.NeravelMonth month) -> string!
+static Neravel.NeravelTime.explicit operator Neravel.NeravelTime(System.TimeOnly time) -> Neravel.NeravelTime
+static Neravel.NeravelTime.explicit operator System.TimeOnly(Neravel.NeravelTime time) -> System.TimeOnly
+static Neravel.NeravelTime.FromTickOfDay(int tickOfDay) -> Neravel.NeravelTime
+static Neravel.NeravelTime.FromTimeOnly(System.TimeOnly time) -> Neravel.NeravelTime
+static Neravel.NeravelTime.FromTimeSpan(System.TimeSpan timeOfDay) -> Neravel.NeravelTime
+static Neravel.NeravelTime.MaxValue.get -> Neravel.NeravelTime
+static Neravel.NeravelTime.Midnight.get -> Neravel.NeravelTime
+static Neravel.NeravelTime.MinValue.get -> Neravel.NeravelTime
+static Neravel.NeravelTime.operator !=(Neravel.NeravelTime left, Neravel.NeravelTime right) -> bool
+static Neravel.NeravelTime.operator <(Neravel.NeravelTime left, Neravel.NeravelTime right) -> bool
+static Neravel.NeravelTime.operator <=(Neravel.NeravelTime left, Neravel.NeravelTime right) -> bool
+static Neravel.NeravelTime.operator ==(Neravel.NeravelTime left, Neravel.NeravelTime right) -> bool
+static Neravel.NeravelTime.operator >(Neravel.NeravelTime left, Neravel.NeravelTime right) -> bool
+static Neravel.NeravelTime.operator >=(Neravel.NeravelTime left, Neravel.NeravelTime right) -> bool
+static Neravel.NeravelTime.Parse(string! s) -> Neravel.NeravelTime
+static Neravel.NeravelTime.Parse(string! s, System.IFormatProvider? provider) -> Neravel.NeravelTime
+static Neravel.NeravelTime.Parse(System.ReadOnlySpan<byte> utf8Text) -> Neravel.NeravelTime
+static Neravel.NeravelTime.Parse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider) -> Neravel.NeravelTime
+static Neravel.NeravelTime.Parse(System.ReadOnlySpan<char> s) -> Neravel.NeravelTime
+static Neravel.NeravelTime.Parse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider) -> Neravel.NeravelTime
+static Neravel.NeravelTime.ParseExact(string! s, string! format) -> Neravel.NeravelTime
+static Neravel.NeravelTime.ParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format) -> Neravel.NeravelTime
+static Neravel.NeravelTime.TryParse(string? s, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParse(string? s, System.IFormatProvider? provider, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParse(System.ReadOnlySpan<byte> utf8Text, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParse(System.ReadOnlySpan<byte> utf8Text, System.IFormatProvider? provider, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParse(System.ReadOnlySpan<char> s, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParseExact(string? s, string? format, out Neravel.NeravelTime result) -> bool
+static Neravel.NeravelTime.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, out Neravel.NeravelTime result) -> bool

@@ -26,6 +26,7 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 - Validate once, at construction and in factory methods. Internal paths trust validated values.
 - Throw as the BCL does: `ArgumentOutOfRangeException` for bad values, `FormatException` for bad text, `OverflowException` for duration overflow.
 - Never name a Neravel tick property `Ticks`: use `Tick`, `TickOfDay` or `TotalTicks`, so it cannot be confused with .NET ticks.
+- The public API is tracked in `src/Neravel/PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` (PublicApiAnalyzers). Any public API change must update `PublicAPI.Unshipped.txt` in the same change; treat that diff as the API review. At a release, move the entries to `PublicAPI.Shipped.txt`.
 - File-scoped namespaces, one public type per file, file name matches the type. A large type may be split into partial files named `Type.Aspect.cs` (for example `NeravelDate.Formatting.cs`).
 
 ## Comments

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Text.Json.Serialization;
 using Neravel.Serialization;
@@ -31,12 +32,14 @@ public readonly partial struct NeravelDuration : ISpanFormattable, IUtf8SpanForm
     /// <summary>Tries to format the duration into a span of characters. See <see cref="ToString(string?)"/> for the formats.</summary>
     /// <returns><see langword="false"/> if <paramref name="destination"/> is too small.</returns>
     /// <exception cref="FormatException">The format is not valid.</exception>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "Matches the ISpanFormattable and IUtf8SpanFormattable shape used by the BCL date and time types.")]
     public bool TryFormat(Span<char> destination, out int charsWritten, ReadOnlySpan<char> format = default, IFormatProvider? provider = null) =>
         TryFormatCore(destination, out charsWritten, format);
 
     /// <summary>Tries to format the duration as UTF-8. See <see cref="ToString(string?)"/> for the formats.</summary>
     /// <returns><see langword="false"/> if <paramref name="utf8Destination"/> is too small.</returns>
     /// <exception cref="FormatException">The format is not valid.</exception>
+    [SuppressMessage("ApiDesign", "RS0026:Do not add multiple public overloads with optional parameters", Justification = "Matches the ISpanFormattable and IUtf8SpanFormattable shape used by the BCL date and time types.")]
     public bool TryFormat(Span<byte> utf8Destination, out int bytesWritten, ReadOnlySpan<char> format = default, IFormatProvider? provider = null) =>
         TryFormatCore(utf8Destination, out bytesWritten, format);
 
