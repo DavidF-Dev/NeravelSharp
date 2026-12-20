@@ -2,6 +2,8 @@
 
 Every Neravel type formats and parses text. Output is the same on every culture. Methods that take an `IFormatProvider` accept one, so the types work with standard .NET APIs, but they ignore it.
 
+If your project enables analyzer rule CA1305, it warns when you call `ToString(format)` or `TryFormat` without a provider. Passing `CultureInfo.InvariantCulture` silences it and changes nothing.
+
 ## Standard formats
 
 `ToString()` uses the `G` format. A null or empty format also means `G`. A format string of one character is always a standard format. Any other single character throws `FormatException`.

@@ -20,6 +20,7 @@ Neravel splits the year into 26 lettered months of 14 days, and the day into a m
 |---|---|
 | [Specification](specification.md) | The Neravel rules that the library implements. |
 | [Design](design.md) | The agreed public API and the reasons behind it. |
+| [Performance](performance.md) | Benchmarks, results against the .NET types, and allocation guarantees. |
 
 ## The types at a glance
 
