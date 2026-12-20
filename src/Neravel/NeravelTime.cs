@@ -54,7 +54,7 @@ public readonly partial struct NeravelTime :
     /// <summary>Gets the tick of the day, 0 to 999,999.</summary>
     public int TickOfDay => _tickOfDay;
 
-    /// <summary>Gets the share of the day that has passed, as an exact percentage (for example 62.5083).</summary>
+    /// <summary>Gets the share of the day that has passed, as an exact percentage (for example 62.5042).</summary>
     public decimal Percent => _tickOfDay / 10_000m;
 
     /// <summary>Creates a time from the tick of the day.</summary>

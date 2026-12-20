@@ -171,9 +171,9 @@ public class NeravelDateTimeTests
     }
 
     [Fact]
-    public void Subtract_MinValueDuration_ThrowsOverflow()
+    public void Subtract_MinValueDuration_ThrowsArgumentOutOfRange()
     {
-        Assert.Throws<OverflowException>(() => NeravelDateTime.MaxValue - NeravelDuration.MinValue);
+        Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDateTime.MaxValue - NeravelDuration.MinValue);
     }
 
     [Fact]

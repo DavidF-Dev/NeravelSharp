@@ -140,8 +140,17 @@ public readonly partial struct NeravelDateTime :
 
     /// <summary>Subtracts a duration on the wall clock.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The result is outside the supported range.</exception>
-    /// <exception cref="OverflowException"><paramref name="duration"/> is <see cref="NeravelDuration.MinValue"/>.</exception>
-    public static NeravelDateTime operator -(NeravelDateTime value, NeravelDuration duration) => value.Add(-duration);
+    public static NeravelDateTime operator -(NeravelDateTime value, NeravelDuration duration)
+    {
+        long ticks = duration.TotalTicks;
+        bool overflow = ticks >= 0 ? value._value < ticks : value._value > MaxValueTicks + ticks;
+        if (overflow)
+        {
+            ThrowHelper.ThrowResultOutOfRange(nameof(duration));
+        }
+
+        return new NeravelDateTime(value._value - ticks);
+    }
 
     /// <summary>Gets the wall-clock difference between two values. This is not elapsed time across a clock change.</summary>
     public static NeravelDuration operator -(NeravelDateTime left, NeravelDateTime right) => NeravelDuration.FromTicks(left._value - right._value);
