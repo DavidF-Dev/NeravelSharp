@@ -74,7 +74,7 @@ public readonly partial struct NeravelDateTime :
     public NeravelDateTime Add(NeravelDuration duration)
     {
         long ticks = duration.TotalTicks;
-        bool overflow = ticks >= 0 ? _value > MaxValueTicks - ticks : _value < -ticks;
+        bool overflow = ticks >= 0 ? _value > MaxValueTicks - ticks : _value + ticks < 0;
         if (overflow)
         {
             ThrowHelper.ThrowResultOutOfRange(nameof(duration));
