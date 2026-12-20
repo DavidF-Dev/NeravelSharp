@@ -8,6 +8,14 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/docs/">
+    <File Path="docs/README.md" />
+    <File Path="docs/getting-started.md" />
+    <File Path="docs/concepts.md" />
+    <File Path="docs/conversions.md" />
+    <File Path="docs/formatting.md" />
+    <File Path="docs/time-zones.md" />
+    <File Path="docs/durations.md" />
+    <File Path="docs/recipes.md" />
     <File Path="docs/design.md" />
     <File Path="docs/specification.md" />
   </Folder>
