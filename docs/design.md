@@ -56,7 +56,7 @@ The Neravel rules themselves are summarised in [specification.md](specification.
 
 ## Public API
 
-All public types live in the `Neravel` namespace. Every value type is an immutable `readonly struct` with value equality.
+All public types live in the `Neravel` namespace, except the JSON converters, which are in `Neravel.Serialization`. Every value type is an immutable `readonly struct` with value equality.
 
 Every value type implements:
 
@@ -223,7 +223,9 @@ Formatting never allocates through `TryFormat`. Output is identical on every cul
 | `G` (default) | `6.25 nh` (shortest exact decimal; round-trip) |
 | `m` | `625 nmin` |
 | `t` | `62500 ticks` |
-| `P` | `6.25%` |
+| `P` | `6.25%` (exact shortest decimal; not truncated) |
+
+Durations have no custom patterns.
 
 ### Custom date patterns
 
@@ -239,7 +241,9 @@ Formatting never allocates through `TryFormat`. Output is identical on every cul
 
 A single-character format string is always a standard format.
 
-Custom time patterns use `hh` (Neravel hours), `mm` (Neravel minutes) and `tt` (ticks within the minute), with the same literal rules.
+Custom time patterns use `hh` (Neravel hours), `mm` (Neravel minutes) and `tt` (ticks within the minute), with the same literal rules. `NeravelDateTime` patterns accept both date and time tokens; `NeravelDate` rejects time tokens and `NeravelTime` rejects date tokens.
+
+A token is a run of one repeated ASCII letter. Any run other than those listed (such as `MM` or `HH`) is a `FormatException`. Characters other than ASCII letters are literals.
 
 ### Parsing
 
@@ -248,11 +252,17 @@ Custom time patterns use `hh` (Neravel hours), `mm` (Neravel minutes) and `tt` (
 - A format containing `yy` but not `yyyy` needs a century rule: `ParseExact(text, format, int twoDigitYearMax)`. The year is the one within the hundred years ending at `twoDigitYearMax`.
 - Month letters are upper case. Parsing is case-sensitive.
 - Parsing a date validates threshold days: `2027-Z16` fails because 2027 is not a leap year.
+- A custom date pattern must contain a year, month and day to be parsed, so `L` is format-only. Missing time fields parse as zero. A field that appears twice must agree.
+- Parsing time formats that drop digits (`P`, `h`) gives the first tick they describe.
+- `twoDigitYearMax` must be 1–9999. Using `d` or a `yy`-only pattern without it throws `FormatException` from `ParseExact`; `TryParseExact` returns `false`.
+- An empty format means `G`. Invalid formats throw from `ToString`, `TryFormat` and `ParseExact`; `TryParseExact` returns `false`.
+- Duration text accepts leading and trailing zeros (`06.250 nh`) but no sign other than `-` and no whitespace. Values outside the range are a `FormatException`.
 
 ### Serialization
 
-- System.Text.Json converters are attached to each type with `[JsonConverter]`. Values are JSON strings in the `G` format.
-- Each type also has a `TypeConverter`, for configuration binding and designers.
+- System.Text.Json converters are attached to each type with `[JsonConverter]`. Values are JSON strings in the `G` format, and the types also work as dictionary keys. Invalid JSON values throw `JsonException`.
+- The converters are public classes in `Neravel.Serialization`, so the System.Text.Json source generator can use them (it ignores internal converters).
+- Each type also has a `TypeConverter`, for configuration binding and designers. It trims surrounding whitespace before parsing.
 
 ## Time zones
 
@@ -267,7 +277,9 @@ Custom time patterns use `hh` (Neravel hours), `mm` (Neravel minutes) and `tt` (
   | Skipped time (gap) | `SkippedTimeResolution.ShiftForward` (default) | The reading moved forward by the length of the gap |
   | | `Throw` | `LocalTimeResolutionException` |
 
-- `LocalTimeResolutionException` carries the local reading, the zone and whether it was a gap or a fold.
+- `LocalTimeResolutionException` carries `LocalDateTime`, `Zone` (`TimeZoneInfo?`, null only when one of the standard exception constructors is used) and `IsSkippedTime` (true for a gap, false for a fold). It is not serializable, as binary exception serialization is obsolete.
+- A gap is resolved by reading the reading with the offset in force before the gap; the result carries the zone's actual offset (Madrid 02:30 becomes 03:30 +02:00). A fold uses `GetAmbiguousTimeOffsets`: the larger offset gives the earlier occurrence.
+- `NeravelClock.System` captures `TimeZoneInfo.Local` when first used.
 - The library never treats a tick count as elapsed time across a clock change. Documentation tells users to keep the original instant for records.
 
 ## Implementation notes
