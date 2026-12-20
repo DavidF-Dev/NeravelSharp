@@ -483,3 +483,6 @@ $RECYCLE.BIN/
 
 # Local reference material (not for distribution)
 /reference/
+
+# Claude Code local state and agent worktrees
+/.claude/
