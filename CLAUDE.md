@@ -48,6 +48,10 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 - Update the relevant page in the same change as the behaviour it describes.
 - Plain, short sentences. Examples use real values that the tests also check.
 
+## Continuous integration
+
+- `.github/workflows/ci.yml` builds and tests on Linux, Windows and macOS, then packs the library. Keep it passing on all three.
+
 ## Commands
 
 ```powershell
