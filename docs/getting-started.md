@@ -2,9 +2,13 @@
 
 ## Install
 
+The package is not on NuGet yet. Reference the project from a clone of the repository:
+
 ```powershell
-dotnet add package Neravel
+dotnet add reference path/to/NeravelSharp/src/Neravel/Neravel.csproj
 ```
+
+Each CI run also builds the package, as the `nuget-package` artifact.
 
 The package targets .NET 8 and .NET 10 and has no dependencies. Add the namespace:
 

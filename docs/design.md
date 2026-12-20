@@ -1,6 +1,6 @@
 # Neravel for .NET — design specification
 
-Status: agreed design, not yet implemented. Version 0.1 target.
+Status: implemented. Version 0.1; the public API is unshipped until 1.0.
 
 This document records what the library does and why. User-facing documentation lives alongside it in `docs/` (see [Documentation](#documentation)).
 
@@ -52,7 +52,7 @@ The Neravel rules themselves are summarised in [specification.md](specification.
 | 13 | Culture | All formatting is culture-invariant. `IFormatProvider` arguments are accepted and ignored. |
 | 14 | Clock changes | Repeated local time resolves to the earlier occurrence; skipped local time shifts forward by the gap. Either can be set to throw. |
 | 15 | Packaging | Package and namespace `Neravel`, MIT licence, version 0.1, targets `net8.0` and `net10.0`, no dependencies. JSON converters in the main package. |
-| 16 | Repository | Initialise git before the first code. |
+| 16 | Repository | [github.com/DavidF-Dev/NeravelSharp](https://github.com/DavidF-Dev/NeravelSharp). CI builds and tests on Linux, Windows and macOS. Not published to NuGet yet. |
 
 ## Public API
 

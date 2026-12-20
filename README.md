@@ -4,16 +4,20 @@ Dates, times and durations in the Neravel system.
 
 > An hour can be a percentage. A month can always have two Mondays. A tick can mark a millionth of a day.
 
-- **Calendar.** The Gregorian year is split into 26 months, A to Z, of 14 days each. One or two threshold days, `Z15` and `Z16`, close the year. Every month has two of each weekday.
+- **Calendar.** The Gregorian year is split into 26 months, A to Z, of 14 days each. One or two threshold days, `Z15` and `Z16`, close the year. Every month has two of each weekday. Months pair up, A+B to Y+Z, for 28-day reporting periods.
 - **Clock.** A day has 100 Neravel hours of 100 minutes of 100 ticks. An hour is 1% of the day; a tick is a millionth of it.
 
 The library converts to and from `DateTime`, `DateOnly`, `TimeOnly` and `DateTimeOffset`, formats and parses Neravel text such as `2027-B01 500:000`, reads the clock in any time zone, and works with System.Text.Json and configuration binding.
 
 ## Quick start
 
+The package is not on NuGet yet. Reference the project from a clone of the repository:
+
 ```powershell
-dotnet add package Neravel
+dotnet add reference path/to/NeravelSharp/src/Neravel/Neravel.csproj
 ```
+
+Each CI run also builds the package, as the `nuget-package` artifact.
 
 ```csharp
 using Neravel;
@@ -29,7 +33,7 @@ var now = NeravelClock.System.Now;        // the current reading in the local ti
 
 Start with [Getting started](docs/getting-started.md), or see the [documentation index](docs/README.md).
 
-**Status:** in development.
+**Status:** feature-complete for version 1, not yet released. Version 0.1.
 
 ## Requirements
 
