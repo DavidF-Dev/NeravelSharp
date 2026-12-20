@@ -94,6 +94,7 @@ A calendar date. Stores the day number (days since 0001-01-01, as `DateOnly.DayN
 | `IsThreshold` | True for `Z15` and `Z16`. |
 | `AddDays(int)`, `AddMonths(int)`, `AddYears(int)` | See decisions 5 and 6. |
 | `ToFirstOfMonth()` | Day 1 of the same month. For a threshold day, `Z01`. |
+| `Deconstruct(out year, out month, out day)` | |
 | `static DaysBetween(NeravelDate start, NeravelDate end)` | Signed whole days. |
 | `ToDateOnly()`, `ToDateTime(NeravelTime time, DateTimeKind kind = Unspecified)` | Exact. |
 | `static DaysInMonth(int year, NeravelMonth month)` | Always 14. |
@@ -116,6 +117,7 @@ A time of day. Stores the tick of the day (0–999,999) in an `int`.
 | `Percent` | Exact share of the day as `decimal`, e.g. `62.5042`. |
 | `Add(NeravelDuration)`, `Add(NeravelDuration, out int wrappedDays)` | Wraps around midnight, like `TimeOnly.Add`. |
 | `ToTimeOnly()`, `ToTimeSpan()` | Start of the tick. Exact. |
+| `Deconstruct(out hour, out minute, out tick)` | |
 | `Midnight`, `MinValue`, `MaxValue` | `000:000`, `000:000`, `999:999`. |
 
 Neravel → .NET → Neravel is lossless. .NET → Neravel → .NET can lose up to 86.4 ms.
@@ -130,7 +132,8 @@ A date and time of day with no time zone. Stores `DayNumber * 1_000_000 + TickOf
 | `static FromDateTime(DateTime)` | Uses the date and time as shown, whatever its `Kind`. Floors to the tick. |
 | `static FromInstant(DateTimeOffset instant, TimeZoneInfo zone)` | The local reading in `zone`. |
 | `Date`, `Time`, plus pass-through `Year`, `Month`, `Day`, `DayOfWeek`, `IsThreshold`, `Hour`, `Minute`, `Tick`, `TickOfDay` | |
-| `Add(NeravelDuration)`, `AddDays`, `AddMonths`, `AddYears` | Wall-clock arithmetic. |
+| `Add(NeravelDuration)`, `AddDays`, `AddMonths`, `AddYears`, `operator +` and `operator -` with a `NeravelDuration` | Wall-clock arithmetic. |
+| `Deconstruct(out date, out time)` | |
 | `operator -(NeravelDateTime, NeravelDateTime)` → `NeravelDuration` | Wall-clock difference. Not elapsed time across a clock change. |
 | `ToDateTime(DateTimeKind kind = Unspecified)` | Start of the tick. Exact. |
 | `ToInstant(TimeZoneInfo zone, AmbiguousTimeResolution ambiguous = Earlier, SkippedTimeResolution skipped = ShiftForward)` → `DateTimeOffset` | See [Time zones](#time-zones). |
