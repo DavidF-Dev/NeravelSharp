@@ -21,6 +21,8 @@ NeravelDateTime.FromInstant(instant, tokyo);   // 2027-B01 875:000
 
 IANA names such as `Europe/Madrid` work on every supported platform.
 
+Readings use the time-zone data of the operating system. On Windows, .NET maps IANA names to Windows time zones, whose history differs from IANA for some places and years. For example, Windows data has no skipped 30 December 2011 in Samoa (`Pacific/Apia`). Recent rules agree; old readings in such zones may differ between Windows and Linux or macOS, and may not round-trip through `ToInstant`.
+
 ## Clock changes
 
 When clocks change, the wall clock jumps. Neravel readings jump with it.

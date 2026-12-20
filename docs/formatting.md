@@ -41,7 +41,7 @@ Each format writes the shortest exact decimal, with a minus sign when the durati
 |---|---|---|---|---|---|
 | `G` (default) | `6.25 nh` | `150 nh` | `-6.25 nh` | `0.0001 nh` | Neravel hours. Round-trips. |
 | `m` | `625 nmin` | `15000 nmin` | `-625 nmin` | `0.01 nmin` | Neravel minutes. |
-| `t` | `62500 ticks` | `1500000 ticks` | `-62500 ticks` | `1 ticks` | Ticks. |
+| `t` | `62500 ticks` | `1500000 ticks` | `-62500 ticks` | `1 tick` | Ticks. |
 | `P` | `6.25%` | `150%` | `-6.25%` | `0.0001%` | Share of a day. |
 
 Durations have no day component. Anything longer than a day is shown as a total, so one and a half days is `150 nh`.
@@ -139,7 +139,7 @@ date.ToString("Day d of M");      // throws FormatException
 
 ### The standard form
 
-`Parse` and `TryParse` accept only the `G` form of each type. Text must match it exactly.
+`Parse` and `TryParse` accept only the `G` form of each type. Dates and times must match it exactly. Durations also accept redundant zeros, such as `06.250 nh`.
 
 ```csharp
 NeravelDate.Parse("2027-B01");

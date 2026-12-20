@@ -54,17 +54,17 @@ public readonly partial struct NeravelDuration :
     public static NeravelDuration FromTicks(long ticks) => new(ticks);
 
     /// <summary>Creates a duration from Neravel minutes.</summary>
-    /// <exception cref="ArgumentException"><paramref name="minutes"/> is not a whole number of ticks.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="minutes"/> is not a whole number of ticks.</exception>
     /// <exception cref="OverflowException">The result is outside the supported range.</exception>
     public static NeravelDuration FromMinutes(decimal minutes) => FromUnits(minutes, TicksPerMinute, nameof(minutes));
 
     /// <summary>Creates a duration from Neravel hours.</summary>
-    /// <exception cref="ArgumentException"><paramref name="hours"/> is not a whole number of ticks.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="hours"/> is not a whole number of ticks.</exception>
     /// <exception cref="OverflowException">The result is outside the supported range.</exception>
     public static NeravelDuration FromHours(decimal hours) => FromUnits(hours, TicksPerHour, nameof(hours));
 
     /// <summary>Creates a duration from days.</summary>
-    /// <exception cref="ArgumentException"><paramref name="days"/> is not a whole number of ticks.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="days"/> is not a whole number of ticks.</exception>
     /// <exception cref="OverflowException">The result is outside the supported range.</exception>
     public static NeravelDuration FromDays(decimal days) => FromUnits(days, TicksPerDay, nameof(days));
 
@@ -160,7 +160,7 @@ public readonly partial struct NeravelDuration :
         decimal ticks = value * ticksPerUnit;
         if (ticks != decimal.Truncate(ticks))
         {
-            throw new ArgumentException("The value must be a whole number of ticks.", paramName);
+            ThrowHelper.ThrowOutOfRange(paramName, value, "The value must be a whole number of ticks.");
         }
 
         return new NeravelDuration(decimal.ToInt64(ticks));

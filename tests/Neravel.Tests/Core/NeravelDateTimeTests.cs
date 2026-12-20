@@ -212,4 +212,12 @@ public class NeravelDateTimeTests
         Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDateTime.MaxValue.AddYears(1));
         Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDateTime.MinValue.AddYears(-1));
     }
+
+    [Fact]
+    public void DayOfYear_PassesThroughFromDate()
+    {
+        var value = new NeravelDateTime(new NeravelDate(2028, NeravelMonth.Z, 16), NeravelTime.MaxValue);
+
+        Assert.Equal(366, value.DayOfYear);
+    }
 }

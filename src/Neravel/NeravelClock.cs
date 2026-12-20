@@ -27,6 +27,7 @@ public sealed class NeravelClock
     public NeravelDateTime Now => NeravelDateTime.FromInstant(_timeProvider.GetUtcNow(), Zone);
 
     /// <summary>Gets the current local date.</summary>
+    /// <remarks>Each property reads the clock afresh. To get a date and time from the same moment, read <see cref="Now"/> once.</remarks>
     public NeravelDate Today => Now.Date;
 
     /// <summary>Gets the current local time of day, floored to the tick.</summary>

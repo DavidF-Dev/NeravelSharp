@@ -8,6 +8,8 @@ internal static class DurationText
     // The magnitude of long.MinValue.
     private const ulong MaxMagnitude = 1UL << 63;
 
+    private const string SingularTick = " tick";
+
     public static bool IsStandardFormat(char format) => format is 'G' or 'm' or 't' or 'P';
 
     public static bool TryFormat<TChar>(Span<TChar> destination, out int written, long ticks, char format)
@@ -16,6 +18,11 @@ internal static class DurationText
         GetUnit(format, out int scale, out ReadOnlySpan<char> suffix);
         bool negative = ticks < 0;
         ulong magnitude = negative ? (ulong)(-(ticks + 1)) + 1 : (ulong)ticks;
+        if (format == 't' && magnitude == 1)
+        {
+            suffix = SingularTick;
+        }
+
         ulong unit = Pow10(scale);
         ulong whole = magnitude / unit;
         ulong fraction = magnitude % unit;
@@ -108,6 +115,11 @@ internal static class DurationText
             {
                 return false;
             }
+        }
+
+        if (format == 't' && whole == 1 && TextHelpers.EqualsAscii(text[position..], SingularTick))
+        {
+            suffix = SingularTick;
         }
 
         ulong unit = Pow10(scale);

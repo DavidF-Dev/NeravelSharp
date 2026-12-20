@@ -45,6 +45,9 @@ public readonly partial struct NeravelDateTime :
     /// <summary>Gets the day of the month, 1 to 14, or 15 to 16 for threshold days.</summary>
     public int Day => Date.Day;
 
+    /// <summary>Gets the day of the year, 1 to 365, or 366 in a leap year.</summary>
+    public int DayOfYear => Date.DayOfYear;
+
     /// <summary>Gets the civil day of the week.</summary>
     public DayOfWeek DayOfWeek => Date.DayOfWeek;
 

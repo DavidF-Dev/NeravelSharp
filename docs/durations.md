@@ -25,7 +25,7 @@ NeravelDuration.FromDays(0.0625m);      // 6.25 nh
 NeravelDuration.FromTimeSpan(TimeSpan.FromMinutes(90)); // 6.25 nh
 ```
 
-`FromMinutes`, `FromHours` and `FromDays` take a `decimal`, so values such as `6.25m` are exact. The value must come to a whole number of ticks. Otherwise they throw `ArgumentException`. A value too large for a duration throws `OverflowException`.
+`FromMinutes`, `FromHours` and `FromDays` take a `decimal`, so values such as `6.25m` are exact. The value must come to a whole number of ticks. Otherwise they throw `ArgumentOutOfRangeException`. A value too large for a duration throws `OverflowException`.
 
 ```csharp
 NeravelDuration.FromHours(4.16666m);   // throws: 41,666.6 ticks

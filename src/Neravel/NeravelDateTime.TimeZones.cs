@@ -8,7 +8,15 @@ public readonly partial struct NeravelDateTime
     public static NeravelDateTime FromInstant(DateTimeOffset instant, TimeZoneInfo zone)
     {
         ArgumentNullException.ThrowIfNull(zone);
-        return FromDateTime(TimeZoneInfo.ConvertTime(instant, zone).DateTime);
+
+        // TimeZoneInfo.ConvertTime clamps to DateTime's range, so compute the local ticks directly.
+        long local = instant.UtcTicks + zone.GetUtcOffset(instant).Ticks;
+        if ((ulong)local > (ulong)DateTime.MaxValue.Ticks)
+        {
+            ThrowHelper.ThrowResultOutOfRange(nameof(instant));
+        }
+
+        return new NeravelDateTime(local / NeravelDuration.BclTicksPerTick);
     }
 
     /// <summary>

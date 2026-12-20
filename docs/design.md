@@ -131,7 +131,7 @@ A date and time of day with no time zone. Stores `DayNumber * 1_000_000 + TickOf
 | `NeravelDateTime(NeravelDate date, NeravelTime time)` | |
 | `static FromDateTime(DateTime)` | Uses the date and time as shown, whatever its `Kind`. Floors to the tick. |
 | `static FromInstant(DateTimeOffset instant, TimeZoneInfo zone)` | The local reading in `zone`. |
-| `Date`, `Time`, plus pass-through `Year`, `Month`, `Day`, `DayOfWeek`, `IsThreshold`, `Hour`, `Minute`, `Tick`, `TickOfDay` | |
+| `Date`, `Time`, plus pass-through `Year`, `Month`, `Day`, `DayOfYear`, `DayOfWeek`, `IsThreshold`, `Hour`, `Minute`, `Tick`, `TickOfDay` | |
 | `Add(NeravelDuration)`, `AddDays`, `AddMonths`, `AddYears`, `operator +` and `operator -` with a `NeravelDuration` | Wall-clock arithmetic. |
 | `Deconstruct(out date, out time)` | |
 | `operator -(NeravelDateTime, NeravelDateTime)` → `NeravelDuration` | Wall-clock difference. Not elapsed time across a clock change. |
@@ -145,7 +145,7 @@ An amount of time in ticks, stored in a `long`. Can be negative.
 
 | Member | Notes |
 |---|---|
-| `static FromTicks(long)`, `FromMinutes(decimal)`, `FromHours(decimal)`, `FromDays(decimal)` | Fractional input must resolve to whole ticks, or throws. |
+| `static FromTicks(long)`, `FromMinutes(decimal)`, `FromHours(decimal)`, `FromDays(decimal)` | Input must come to whole ticks, or throws `ArgumentOutOfRangeException`. |
 | `static FromTimeSpan(TimeSpan)` | Truncates toward zero, so a negative span mirrors its positive. |
 | `TotalTicks` (`long`), `TotalMinutes`, `TotalHours`, `TotalDays` (`decimal`) | `TotalHours` is also the share of a day in percent. |
 | `ToTimeSpan()` | Exact. |
@@ -222,7 +222,7 @@ Formatting never allocates through `TryFormat`. Output is identical on every cul
 |---|---|
 | `G` (default) | `6.25 nh` (shortest exact decimal; round-trip) |
 | `m` | `625 nmin` |
-| `t` | `62500 ticks` |
+| `t` | `62500 ticks` (`1 tick` for one) |
 | `P` | `6.25%` (exact shortest decimal; not truncated) |
 
 Durations have no custom patterns.

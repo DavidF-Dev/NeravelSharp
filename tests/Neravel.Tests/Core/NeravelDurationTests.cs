@@ -56,10 +56,10 @@ public class NeravelDurationTests
     [Fact]
     public void FromUnits_FractionalTick_ThrowsArgumentException()
     {
-        Assert.Equal("minutes", Assert.Throws<ArgumentException>(() => NeravelDuration.FromMinutes(0.001m)).ParamName);
-        Assert.Equal("hours", Assert.Throws<ArgumentException>(() => NeravelDuration.FromHours(0.00001m)).ParamName);
-        Assert.Equal("days", Assert.Throws<ArgumentException>(() => NeravelDuration.FromDays(0.0000005m)).ParamName);
-        Assert.Throws<ArgumentException>(() => NeravelDuration.FromDays(-0.0000001m));
+        Assert.Equal("minutes", Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDuration.FromMinutes(0.001m)).ParamName);
+        Assert.Equal("hours", Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDuration.FromHours(0.00001m)).ParamName);
+        Assert.Equal("days", Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDuration.FromDays(0.0000005m)).ParamName);
+        Assert.Throws<ArgumentOutOfRangeException>(() => NeravelDuration.FromDays(-0.0000001m));
     }
 
     [Fact]
