@@ -85,7 +85,8 @@ public readonly partial struct NeravelTime :
     }
 
     /// <summary>Returns the time after adding a duration, wrapping around midnight.</summary>
-    public NeravelTime Add(NeravelDuration duration) => Add(duration, out _);
+    public NeravelTime Add(NeravelDuration duration) =>
+        new((int)(((duration.TotalTicks % NeravelDuration.TicksPerDay) + _tickOfDay + NeravelDuration.TicksPerDay) % NeravelDuration.TicksPerDay));
 
     /// <summary>Returns the time after adding a duration, wrapping around midnight.</summary>
     /// <param name="duration">The duration to add. May be negative.</param>
