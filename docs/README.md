@@ -39,7 +39,7 @@ Supporting types:
 | Type | Use |
 |---|---|
 | `NeravelExtensions` | `ToNeravel()` and `ToNeravelDuration()` on `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly` and `TimeSpan`. |
-| `NeravelMonthExtensions` | `GetLetter()` and `GetSpokenName()` on `NeravelMonth`. |
+| `NeravelMonthExtensions` | `GetLetter()` and `GetSpokenName()` on `NeravelMonth`, and `NeravelMonth.ParseName()` to read a letter or name. |
 | `AmbiguousTimeResolution`, `SkippedTimeResolution` | How `ToInstant` resolves readings around clock changes. |
 | `LocalTimeResolutionException` | Thrown when you ask `ToInstant` to throw for such a reading. |
 

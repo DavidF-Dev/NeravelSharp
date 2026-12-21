@@ -119,7 +119,7 @@
     protected override void OnParametersSet()
     {
         int year = Year is >= 1 and <= 9999 ? Year.Value : _today.Year;
-        NeravelMonth month = MonthText.FromLetter(Month) ?? (Year is null ? _today.Month : NeravelMonth.A);
+        NeravelMonth month = NeravelMonth.TryParseName(Month, out NeravelMonth parsed) ? parsed : Year is null ? _today.Month : NeravelMonth.A;
         if (_view.Year != year || _view.Month != month)
         {
             _selected = null;

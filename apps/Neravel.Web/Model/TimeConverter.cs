@@ -104,8 +104,7 @@ public sealed class TimeConverter
         }
 
         // 100% is the end of the day, not a time within it: show its last tick.
-        long tick = (long)decimal.Floor(Math.Min(percent, 100m) * (NeravelDuration.TicksPerDay / 100));
-        Show(NeravelTime.FromTickOfDay((int)Math.Min(tick, NeravelDuration.TicksPerDay - 1)), updateCivil: true);
+        Show(percent < 100m ? NeravelTime.FromPercent(percent) : NeravelTime.MaxValue, updateCivil: true);
     }
 
     private static int? ReadPart(string text, string unit, out string? error)

@@ -192,7 +192,7 @@
         {
             _todayDate = reading.Date;
             _today = DateDescription.For(reading.Date);
-            _mondays = MonthWeekdays.Describe(MonthWeekdays.InMonthOf(reading.Date, DayOfWeek.Monday));
+            _mondays = MonthWeekdays.Describe(NeravelDate.WeekdaysInMonth(reading.Date.Year, reading.Date.Month, DayOfWeek.Monday));
         }
 
         if (now - _summaryAt >= SummaryInterval || now < _summaryAt)

@@ -69,6 +69,19 @@ public readonly partial struct NeravelTime :
         return new NeravelTime(tickOfDay);
     }
 
+    /// <summary>Creates a time from the share of the day that has passed, flooring to the tick.</summary>
+    /// <param name="percent">A percentage of the day, at least 0 and less than 100. 62.5 is 625:000.</param>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="percent"/> is negative or 100 or more.</exception>
+    public static NeravelTime FromPercent(decimal percent)
+    {
+        if (percent is < 0m or >= 100m)
+        {
+            ThrowHelper.ThrowOutOfRange(nameof(percent), percent, "The percentage must be at least 0 and less than 100.");
+        }
+
+        return new NeravelTime((int)decimal.Floor(percent * 10_000m));
+    }
+
     /// <summary>Converts a civil time of day, flooring to the tick.</summary>
     public static NeravelTime FromTimeOnly(TimeOnly time) => new((int)(time.Ticks / NeravelDuration.BclTicksPerTick));
 

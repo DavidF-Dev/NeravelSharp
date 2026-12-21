@@ -25,6 +25,16 @@ NeravelMonth.B.GetLetter();      // 'B'
 NeravelMonth.B.GetSpokenName();  // "Bernal"
 ```
 
+To read a month that someone typed, use `ParseName` or `TryParseName`. They accept the letter or the spoken name, in any case, but no spaces:
+
+```csharp
+NeravelMonth.ParseName("Bernal");               // NeravelMonth.B
+NeravelMonth.ParseName("b");                    // NeravelMonth.B
+NeravelMonth.TryParseName("Bern", out _);       // false
+```
+
+These are C# 14 extension members. With an older compiler, call `NeravelMonthExtensions.ParseName`. They are not called `Parse`, because `Enum.Parse` would answer instead and expect `"B"` only.
+
 | | | | | | | | | | | | | |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | A Aren | B Bernal | C Ciren | D Doria | E Elen | F Faron | G Galen | H Havor | I Ivara | J Jorin | K Kalen | L Lyris | M Meran |
@@ -79,6 +89,13 @@ Because 14 is two weeks:
 new NeravelDate(2027, NeravelMonth.B, 1).DayOfWeek;   // Friday
 new NeravelDate(2027, NeravelMonth.B, 14).DayOfWeek;  // Thursday
 new NeravelDate(2028, NeravelMonth.A, 1).DayOfWeek;   // Saturday
+```
+
+`WeekdaysInMonth` finds the two days of a month that fall on a weekday:
+
+```csharp
+var (first, second) = NeravelDate.WeekdaysInMonth(2027, NeravelMonth.B, DayOfWeek.Monday);
+// first is 2027-B04 (18 January), second is 2027-B11 (25 January)
 ```
 
 ### Moving between months and years
@@ -147,6 +164,15 @@ time.ToString("P");    // 62.70%
 ```
 
 The `P` format keeps two decimals and truncates, so it never shows more of the day than has passed.
+
+`FromPercent` goes the other way. It floors to the tick, so any value that `Percent` returned comes back exactly:
+
+```csharp
+NeravelTime.FromPercent(62.5m);      // 625:000
+NeravelTime.FromPercent(62.7083m);   // 627:083
+```
+
+The percentage must be at least 0 and less than 100.
 
 ### A tick is an interval
 

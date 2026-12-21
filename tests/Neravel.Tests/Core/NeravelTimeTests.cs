@@ -268,4 +268,42 @@ public class NeravelTimeTests
 
         Assert.Equal((62, 70, 83), (hour, minute, tick));
     }
+
+    [Fact]
+    public void FromPercent_EveryTickOfDay_RoundTripsPercent()
+    {
+        for (int t = 0; t < 1_000_000; t++)
+        {
+            NeravelTime time = NeravelTime.FromTickOfDay(t);
+            if (NeravelTime.FromPercent(time.Percent) != time)
+            {
+                Assert.Fail($"Tick {t} did not round-trip through its percentage.");
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData("62.5", 625_000)]
+    [InlineData("62.50429", 625_042)]
+    [InlineData("0", 0)]
+    [InlineData("0.00009", 0)]
+    [InlineData("99.99999", 999_999)]
+    public void FromPercent_FloorsToTheTick(string percent, int expectedTickOfDay)
+    {
+        decimal value = decimal.Parse(percent, System.Globalization.CultureInfo.InvariantCulture);
+
+        Assert.Equal(expectedTickOfDay, NeravelTime.FromPercent(value).TickOfDay);
+    }
+
+    [Theory]
+    [InlineData("-0.0001")]
+    [InlineData("100")]
+    [InlineData("250")]
+    public void FromPercent_OutOfRange_Throws(string percent)
+    {
+        decimal value = decimal.Parse(percent, System.Globalization.CultureInfo.InvariantCulture);
+
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(() => NeravelTime.FromPercent(value));
+        Assert.Equal("percent", ex.ParamName);
+    }
 }

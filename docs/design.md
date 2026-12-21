@@ -80,6 +80,13 @@ Extension methods on `NeravelMonth`:
 | `GetLetter()` | `'A'` … `'Z'` |
 | `GetSpokenName()` | `"Aren"` … `"Zyra"` |
 
+Static members on `NeravelMonth`, declared as C# 14 extension members in `NeravelMonthExtensions`. Older compilers call them as `NeravelMonthExtensions.ParseName`. They are not called `Parse` and `TryParse` because `Enum.Parse` and `Enum.TryParse` would hide them.
+
+| Member | Result |
+|---|---|
+| `ParseName(string)`, `ParseName(ReadOnlySpan<char>)` | The month for a letter (`B`) or spoken name (`Bernal`), ignoring ASCII case. No whitespace. Throws `FormatException`. |
+| `TryParseName(string?, out NeravelMonth)`, `TryParseName(ReadOnlySpan<char>, out NeravelMonth)` | As `ParseName`, returning `false` instead of throwing. |
+
 ### `NeravelDate`
 
 A calendar date. Stores the day number (days since 0001-01-01, as `DateOnly.DayNumber`) in an `int`.
@@ -100,6 +107,7 @@ A calendar date. Stores the day number (days since 0001-01-01, as `DateOnly.DayN
 | `ToDateOnly()`, `ToDateTime(NeravelTime time, DateTimeKind kind = Unspecified)` | Exact. |
 | `static DaysInMonth(int year, NeravelMonth month)` | Always 14. |
 | `static ThresholdDays(int year)` | 1, or 2 in a leap year. |
+| `static WeekdaysInMonth(int year, NeravelMonth month, DayOfWeek dayOfWeek)` | `(NeravelDate First, NeravelDate Second)`: the two days of the month on that weekday, seven days apart. Threshold days are not counted. |
 | `MinValue`, `MaxValue` | `0001-A01`, `9999-Z15`. |
 
 `default(NeravelDate)` is `0001-A01`.
@@ -130,6 +138,7 @@ A time of day. Stores the tick of the day (0–999,999) in an `int`.
 |---|---|
 | `NeravelTime(int hour, int minute, int tick)` | Each 0–99. |
 | `static FromTickOfDay(int)` | 0–999,999. |
+| `static FromPercent(decimal)` | At least 0 and less than 100. Floors to the tick, so `FromPercent(p).Percent` is `p` to four decimals. |
 | `static FromTimeOnly(TimeOnly)`, `static FromTimeSpan(TimeSpan timeOfDay)` | Floors to the tick. The `TimeSpan` must be within one day. |
 | `Hour`, `Minute`, `Tick` | The three 0–99 parts. `Tick` is the tick *within the minute*. |
 | `TickOfDay` | 0–999,999. |
@@ -275,7 +284,7 @@ A token is a run of one repeated ASCII letter. Any run other than those listed (
 - `Parse` and `TryParse` accept the `G` form of each type exactly: no surrounding whitespace, invariant digits.
 - `ParseExact` and `TryParseExact` take any standard or custom format.
 - A format containing `yy` but not `yyyy` needs a century rule: `ParseExact(text, format, int twoDigitYearMax)`. The year is the one within the hundred years ending at `twoDigitYearMax`.
-- Month letters are upper case. Parsing is case-sensitive.
+- Month letters are upper case. Parsing is case-sensitive. The exception is `NeravelMonth.ParseName`, which reads a single month for people typing it and ignores case.
 - Parsing a date validates threshold days: `2027-Z16` fails because 2027 is not a leap year.
 - A custom date pattern must contain a year, month and day to be parsed, so `L` is format-only. Missing time fields parse as zero. A field that appears twice must agree.
 - Parsing time formats that drop digits (`P`, `h`) gives the first tick they describe.

@@ -122,6 +122,7 @@ Neravel.NeravelMonth.X = 23 -> Neravel.NeravelMonth
 Neravel.NeravelMonth.Y = 24 -> Neravel.NeravelMonth
 Neravel.NeravelMonth.Z = 25 -> Neravel.NeravelMonth
 Neravel.NeravelMonthExtensions
+Neravel.NeravelMonthExtensions.extension(Neravel.NeravelMonth)
 Neravel.NeravelMonthPair
 Neravel.NeravelMonthPair.AddPairs(int pairs) -> Neravel.NeravelMonthPair
 Neravel.NeravelMonthPair.CompareTo(Neravel.NeravelMonthPair other) -> int
@@ -247,6 +248,7 @@ static Neravel.NeravelDate.TryParseExact(string? s, string? format, int twoDigit
 static Neravel.NeravelDate.TryParseExact(string? s, string? format, out Neravel.NeravelDate result) -> bool
 static Neravel.NeravelDate.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, int twoDigitYearMax, out Neravel.NeravelDate result) -> bool
 static Neravel.NeravelDate.TryParseExact(System.ReadOnlySpan<char> s, System.ReadOnlySpan<char> format, out Neravel.NeravelDate result) -> bool
+static Neravel.NeravelDate.WeekdaysInMonth(int year, Neravel.NeravelMonth month, System.DayOfWeek dayOfWeek) -> (Neravel.NeravelDate First, Neravel.NeravelDate Second)
 static Neravel.NeravelDateTime.explicit operator Neravel.NeravelDateTime(System.DateTime dateTime) -> Neravel.NeravelDateTime
 static Neravel.NeravelDateTime.explicit operator System.DateTime(Neravel.NeravelDateTime dateTime) -> System.DateTime
 static Neravel.NeravelDateTime.FromDateTime(System.DateTime dateTime) -> Neravel.NeravelDateTime
@@ -328,8 +330,16 @@ static Neravel.NeravelExtensions.ToNeravel(this System.DateTimeOffset dateTimeOf
 static Neravel.NeravelExtensions.ToNeravel(this System.DateTimeOffset dateTimeOffset, System.TimeZoneInfo! zone) -> Neravel.NeravelDateTime
 static Neravel.NeravelExtensions.ToNeravel(this System.TimeOnly time) -> Neravel.NeravelTime
 static Neravel.NeravelExtensions.ToNeravelDuration(this System.TimeSpan timeSpan) -> Neravel.NeravelDuration
+static Neravel.NeravelMonthExtensions.extension(Neravel.NeravelMonth).ParseName(string! s) -> Neravel.NeravelMonth
+static Neravel.NeravelMonthExtensions.extension(Neravel.NeravelMonth).ParseName(System.ReadOnlySpan<char> s) -> Neravel.NeravelMonth
+static Neravel.NeravelMonthExtensions.extension(Neravel.NeravelMonth).TryParseName(string? s, out Neravel.NeravelMonth result) -> bool
+static Neravel.NeravelMonthExtensions.extension(Neravel.NeravelMonth).TryParseName(System.ReadOnlySpan<char> s, out Neravel.NeravelMonth result) -> bool
 static Neravel.NeravelMonthExtensions.GetLetter(this Neravel.NeravelMonth month) -> char
 static Neravel.NeravelMonthExtensions.GetSpokenName(this Neravel.NeravelMonth month) -> string!
+static Neravel.NeravelMonthExtensions.ParseName(string! s) -> Neravel.NeravelMonth
+static Neravel.NeravelMonthExtensions.ParseName(System.ReadOnlySpan<char> s) -> Neravel.NeravelMonth
+static Neravel.NeravelMonthExtensions.TryParseName(string? s, out Neravel.NeravelMonth result) -> bool
+static Neravel.NeravelMonthExtensions.TryParseName(System.ReadOnlySpan<char> s, out Neravel.NeravelMonth result) -> bool
 static Neravel.NeravelMonthPair.FromMonth(int year, Neravel.NeravelMonth month) -> Neravel.NeravelMonthPair
 static Neravel.NeravelMonthPair.MaxValue.get -> Neravel.NeravelMonthPair
 static Neravel.NeravelMonthPair.MinValue.get -> Neravel.NeravelMonthPair
@@ -353,6 +363,7 @@ static Neravel.NeravelMonthPair.TryParse(System.ReadOnlySpan<char> s, out Nerave
 static Neravel.NeravelMonthPair.TryParse(System.ReadOnlySpan<char> s, System.IFormatProvider? provider, out Neravel.NeravelMonthPair result) -> bool
 static Neravel.NeravelTime.explicit operator Neravel.NeravelTime(System.TimeOnly time) -> Neravel.NeravelTime
 static Neravel.NeravelTime.explicit operator System.TimeOnly(Neravel.NeravelTime time) -> System.TimeOnly
+static Neravel.NeravelTime.FromPercent(decimal percent) -> Neravel.NeravelTime
 static Neravel.NeravelTime.FromTickOfDay(int tickOfDay) -> Neravel.NeravelTime
 static Neravel.NeravelTime.FromTimeOnly(System.TimeOnly time) -> Neravel.NeravelTime
 static Neravel.NeravelTime.FromTimeSpan(System.TimeSpan timeOfDay) -> Neravel.NeravelTime

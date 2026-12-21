@@ -28,7 +28,7 @@ internal static class YearMonthArguments
                     ? number
                     : throw new CliException($"Year {value} is out of range. Use a year from 1 to 9999.");
             }
-            else if (MonthText.TryParse(value, out NeravelMonth parsed))
+            else if (NeravelMonth.TryParseName(value.Trim(), out NeravelMonth parsed))
             {
                 if (month is not null)
                 {

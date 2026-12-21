@@ -57,4 +57,49 @@ public class NeravelMonthExtensionsTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => ((NeravelMonth)value).GetSpokenName());
     }
+
+    [Fact]
+    public void ParseName_EveryLetterAndNameInAnyCase_ReturnsMonth()
+    {
+        foreach (NeravelMonth month in Enum.GetValues<NeravelMonth>())
+        {
+            string name = ExpectedNames[(int)month];
+            foreach (string text in new[] { month.ToString(), month.ToString().ToLowerInvariant(), name, name.ToUpperInvariant(), name.ToLowerInvariant() })
+            {
+                Assert.Equal(month, NeravelMonth.ParseName(text));
+                Assert.Equal(month, NeravelMonth.ParseName(text.AsSpan()));
+                Assert.True(NeravelMonth.TryParseName(text, out NeravelMonth parsed));
+                Assert.Equal(month, parsed);
+            }
+        }
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" B")]
+    [InlineData("B ")]
+    [InlineData("Bern")]
+    [InlineData("Bernals")]
+    [InlineData("Aren1")]
+    [InlineData("1")]
+    [InlineData("@")]
+    [InlineData("[")]
+    [InlineData("AA")]
+    [InlineData("C\u0131ren")]
+    public void TryParseName_NotALetterOrName_ReturnsFalse(string text)
+    {
+        text = System.Text.RegularExpressions.Regex.Unescape(text);
+
+        Assert.False(NeravelMonth.TryParseName(text, out NeravelMonth month));
+        Assert.Equal(default, month);
+        Assert.False(NeravelMonth.TryParseName(text.AsSpan(), out _));
+        Assert.Throws<FormatException>(() => NeravelMonth.ParseName(text));
+    }
+
+    [Fact]
+    public void TryParseName_Null_ReturnsFalse()
+    {
+        Assert.False(NeravelMonth.TryParseName((string?)null, out _));
+        Assert.Throws<ArgumentNullException>(() => NeravelMonth.ParseName((string)null!));
+    }
 }

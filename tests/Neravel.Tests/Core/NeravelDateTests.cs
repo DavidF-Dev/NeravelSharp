@@ -301,4 +301,64 @@ public class NeravelDateTests
         Assert.Equal(NeravelMonth.Z, month);
         Assert.Equal(16, day);
     }
+
+    [Fact]
+    public void WeekdaysInMonth_EveryMonthOfTheCycle_MatchesTheTwoDaysOnThatWeekday()
+    {
+        for (int year = 2000; year < 2400; year++)
+        {
+            for (NeravelMonth month = NeravelMonth.A; month <= NeravelMonth.Z; month++)
+            {
+                for (DayOfWeek weekday = DayOfWeek.Sunday; weekday <= DayOfWeek.Saturday; weekday++)
+                {
+                    var expected = new List<NeravelDate>(2);
+                    for (int day = 1; day <= 14; day++)
+                    {
+                        var date = new NeravelDate(year, month, day);
+                        if (date.DayOfWeek == weekday)
+                        {
+                            expected.Add(date);
+                        }
+                    }
+
+                    (NeravelDate first, NeravelDate second) = NeravelDate.WeekdaysInMonth(year, month, weekday);
+                    if (expected.Count != 2 || first != expected[0] || second != expected[1])
+                    {
+                        Assert.Fail($"{year}-{month} {weekday}: got {first} and {second}.");
+                    }
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void WeekdaysInMonth_2027B_Mondays_AreB04AndB11()
+    {
+        (NeravelDate first, NeravelDate second) = NeravelDate.WeekdaysInMonth(2027, NeravelMonth.B, DayOfWeek.Monday);
+
+        Assert.Equal(new NeravelDate(2027, NeravelMonth.B, 4), first);
+        Assert.Equal(new NeravelDate(2027, NeravelMonth.B, 11), second);
+        Assert.Equal(new DateOnly(2027, 1, 18), first.ToDateOnly());
+    }
+
+    [Fact]
+    public void WeekdaysInMonth_ExtremeYears_StayInRange()
+    {
+        Assert.Equal(NeravelDate.MinValue, NeravelDate.WeekdaysInMonth(1, NeravelMonth.A, DayOfWeek.Monday).First);
+        Assert.True(NeravelDate.WeekdaysInMonth(9999, NeravelMonth.Z, DayOfWeek.Sunday).Second.Day <= 14);
+    }
+
+    [Theory]
+    [InlineData(0, 0, 0, "year")]
+    [InlineData(10000, 0, 0, "year")]
+    [InlineData(2027, 26, 0, "month")]
+    [InlineData(2027, -1, 0, "month")]
+    [InlineData(2027, 0, 7, "dayOfWeek")]
+    [InlineData(2027, 0, -1, "dayOfWeek")]
+    public void WeekdaysInMonth_OutOfRange_Throws(int year, int month, int dayOfWeek, string paramName)
+    {
+        var ex = Assert.Throws<ArgumentOutOfRangeException>(
+            () => NeravelDate.WeekdaysInMonth(year, (NeravelMonth)month, (DayOfWeek)dayOfWeek));
+        Assert.Equal(paramName, ex.ParamName);
+    }
 }

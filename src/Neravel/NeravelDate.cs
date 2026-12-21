@@ -164,6 +164,25 @@ public readonly partial struct NeravelDate :
         return DateTime.IsLeapYear(year) ? 2 : 1;
     }
 
+    /// <summary>
+    /// Gets the two days of a month that fall on a weekday, seven days apart. Every month has exactly two;
+    /// threshold days are not counted.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The year, month or weekday is out of range.</exception>
+    public static (NeravelDate First, NeravelDate Second) WeekdaysInMonth(int year, NeravelMonth month, DayOfWeek dayOfWeek)
+    {
+        ThrowHelper.ThrowIfYearInvalid(year);
+        ThrowHelper.ThrowIfInvalid(month);
+        if ((uint)dayOfWeek > (uint)DayOfWeek.Saturday)
+        {
+            ThrowHelper.ThrowOutOfRange(nameof(dayOfWeek), dayOfWeek, "The day of the week must be from Sunday to Saturday.");
+        }
+
+        int firstOfMonth = YearStart(year) + ((int)month * DaysPerMonth);
+        int offset = ((int)dayOfWeek - ((firstOfMonth + 1) % 7) + 7) % 7;
+        return (new NeravelDate(firstOfMonth + offset), new NeravelDate(firstOfMonth + offset + 7));
+    }
+
     /// <summary>Gets the signed number of days from <paramref name="start"/> to <paramref name="end"/>.</summary>
     public static int DaysBetween(NeravelDate start, NeravelDate end) => end._dayNumber - start._dayNumber;
 

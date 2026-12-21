@@ -50,6 +50,11 @@ public class AllocationTests
             ok &= NeravelDuration.TryParse(chars[..written], out _);
             ok &= duration.TryFormat(chars, out written, "m");
             ok &= NeravelDuration.TryParseExact(chars[..written], "m", out _);
+
+            ok &= NeravelMonth.TryParseName("bernal", out _);
+            ok &= NeravelMonth.TryParseName("q".AsSpan(), out _);
+            ok &= NeravelTime.FromPercent(time.Percent) == time;
+            ok &= NeravelDate.WeekdaysInMonth(2027, NeravelMonth.B, DayOfWeek.Monday).First.Day == 4;
         }
 
         return ok;
