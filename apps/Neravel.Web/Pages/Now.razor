@@ -108,7 +108,7 @@
         <label for="add-city">Add a city</label>
         <select id="add-city" value="" @key="TimeZones.WorldZoneIds.Count" @onchange="AddCity">
             <option value="">Choose a city…</option>
-            @foreach (var city in City.All.Where(c => !TimeZones.WorldZoneIds.Contains(c.ZoneId)))
+            @foreach (var city in City.All.Where(c => c.ZoneId != TimeZones.Zone.Id && !TimeZones.WorldZoneIds.Contains(c.ZoneId)))
             {
                 <option value="@city.ZoneId">@city.Name</option>
             }

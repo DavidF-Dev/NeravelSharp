@@ -36,7 +36,11 @@
     </div>
     <script src="js/app.js"></script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
-    <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
+    <script>
+        // Offline support is a bonus: the app works without it, so a refusal is only a warning.
+        navigator.serviceWorker?.register('service-worker.js', { updateViaCache: 'none' })
+            .catch(error => console.warn('Offline support is unavailable here.', error));
+    </script>
 </body>
 
 </html>
