@@ -1,0 +1,227 @@
+@page "/"
+@implements IDisposable
+@inject TimeZoneService TimeZones
+
+<PageTitle>Neravel · Now</PageTitle>
+
+<section class="clock" aria-labelledby="clock-heading">
+    <h1 id="clock-heading" class="eyebrow">Neravel time now</h1>
+    <p class="clock-reading" aria-hidden="true">
+        <span class="clock-main">@_face.HoursAndMinutes</span><span class="clock-ticks">@_face.TickSuffix</span>
+    </p>
+    <p class="clock-percent" aria-hidden="true"><strong>@_face.PercentText</strong> of the day has passed</p>
+    <div class="day-bar" aria-hidden="true">
+        <div class="day-bar-fill" style="width: @Css(_face.PercentValue)%"></div>
+        <span class="day-bar-mark" style="left: 25%"></span>
+        <span class="day-bar-mark" style="left: 50%"></span>
+        <span class="day-bar-mark" style="left: 75%"></span>
+    </div>
+    <div class="day-bar-labels" aria-hidden="true">
+        <span style="left: 25%">25</span><span style="left: 50%">50</span><span style="left: 75%">75</span>
+    </div>
+    <p class="muted" aria-hidden="true">Your clock: <span class="num">@_civilTime</span></p>
+    <p class="visually-hidden" aria-live="polite">@_summary</p>
+</section>
+
+<section class="card today" aria-labelledby="today-heading">
+    <h2 id="today-heading">Today</h2>
+    <p class="today-words">@_today.InWords</p>
+    <p class="today-weekday">@_today.Weekday · <span class="muted">@_today.CivilDate</span></p>
+
+    <dl class="forms">
+        <div>
+            <dt><code class="neravel">@_today.Sortable</code></dt>
+            <dd>sorts in order</dd>
+        </div>
+        <div>
+            <dt><code class="neravel">@_today.Display</code></dt>
+            <dd>short form</dd>
+        </div>
+    </dl>
+
+    @if (_today.IsThreshold)
+    {
+        <p class="position"><strong>@_today.PositionLabel</strong> — the year's leftover day</p>
+        <p>26 months of 14 days make 364 days, so the last one or two days of the year stand outside every month. <a href="learn#threshold">More about threshold days</a></p>
+    }
+    else
+    {
+        <p class="position">@_today.PositionLabel</p>
+        <ol class="dots" aria-hidden="true">
+            @for (int day = 1; day <= _today.Count; day++)
+            {
+                <li class="@(day == _today.Position ? "dot filled" : day < _today.Position ? "dot past" : "dot")"></li>
+            }
+        </ol>
+        <p>@_today.PairLabel <span class="muted">(@_today.MonthLabel)</span></p>
+    }
+</section>
+
+<section aria-labelledby="ideas-heading">
+    <h2 id="ideas-heading">Three ideas</h2>
+    <div class="ideas">
+        <article class="card idea">
+            <h3>An hour can be a percentage</h3>
+            <p>@_face.HourIdea</p>
+            <a href="learn#clock">How the clock works</a>
+        </article>
+        <article class="card idea">
+            <h3>A month can always have two Mondays</h3>
+            <p>Every month is 14 days: two of each weekday.</p>
+            <p class="muted">@(_today.IsThreshold ? "Month Z's" : "This month's") Mondays: @_mondays</p>
+            <a href="learn#calendar">How the calendar works</a>
+        </article>
+        <article class="card idea">
+            <h3>A tick can mark a millionth of a day</h3>
+            <p>A tick lasts 86.4 milliseconds.</p>
+            <p class="muted">Tick of the day: <span class="num">@_face.TickOfDayText</span> of 1 000 000</p>
+            <a href="learn#clock">More about ticks</a>
+        </article>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="world-heading">
+    <h2 id="world-heading">Around the world</h2>
+    <p class="muted">A Neravel reading is local, like any clock: each city reads its own time.</p>
+    <ul class="world">
+        @foreach (var row in _world)
+        {
+            <li class="@(row.IsHome ? "world-row home" : "world-row")">
+                <span class="world-city">@row.Name@(row.IsHome ? " (you)" : "")</span>
+                <span class="world-neravel num"><code class="neravel">@row.DateText</code> <strong>@row.TimeText</strong></span>
+                <span class="world-civil muted num">@row.CivilReading</span>
+                @if (!row.IsHome)
+                {
+                    <button type="button" class="icon-button" @onclick="() => TimeZones.RemoveWorldZoneAsync(row.ZoneId)"
+                            aria-label="@($"Remove {row.Name}")">
+                        <Icon Name="close" />
+                    </button>
+                }
+                else
+                {
+                    <span></span>
+                }
+            </li>
+        }
+    </ul>
+    <div class="field inline">
+        <label for="add-city">Add a city</label>
+        <select id="add-city" value="" @key="TimeZones.WorldZoneIds.Count" @onchange="AddCity">
+            <option value="">Choose a city…</option>
+            @foreach (var city in City.All.Where(c => !TimeZones.WorldZoneIds.Contains(c.ZoneId)))
+            {
+                <option value="@city.ZoneId">@city.Name</option>
+            }
+        </select>
+    </div>
+</section>
+
+<section id="zone" class="card" aria-labelledby="zone-heading">
+    <h2 id="zone-heading">Time zone</h2>
+    <p>
+        Showing times for: <strong>@TimeZones.Zone.Id</strong>
+        @if (TimeZones.IsBrowserZone)
+        {
+            <span class="muted">&nbsp;(your browser's zone)</span>
+        }
+        —
+        <button type="button" class="link-button" aria-expanded="@(_choosingZone ? "true" : "false")" aria-controls="zone-choice"
+                @onclick="() => _choosingZone = !_choosingZone">change</button>
+    </p>
+    @if (_choosingZone)
+    {
+        <div id="zone-choice" class="field">
+            <label for="zone-select">Show times for</label>
+            <select id="zone-select" value="@(TimeZones.IsBrowserZone ? "" : TimeZones.Zone.Id)" @onchange="ChooseZone">
+                <option value="">Your browser's zone (@TimeZones.BrowserZone.Id)</option>
+                @foreach (var city in City.All)
+                {
+                    <option value="@city.ZoneId">@city.Name (@city.ZoneId)</option>
+                }
+                @if (!TimeZones.IsBrowserZone && City.Find(TimeZones.Zone.Id) is null)
+                {
+                    <option value="@TimeZones.Zone.Id">@TimeZones.Zone.Id</option>
+                }
+            </select>
+            <p class="muted">Applies to every page and is remembered on this device.</p>
+        </div>
+    }
+</section>
+
+@code {
+    private static readonly TimeSpan SummaryInterval = TimeSpan.FromMinutes(1);
+
+    private ITimer? _timer;
+    private ClockFace _face = ClockFace.For(NeravelTime.Midnight);
+    private DateDescription _today = DateDescription.For(new NeravelDate(2027, NeravelMonth.A, 1));
+    private NeravelDate? _todayDate;
+    private string _civilTime = string.Empty;
+    private string _mondays = string.Empty;
+    private string _summary = string.Empty;
+    private DateTimeOffset _summaryAt = DateTimeOffset.MinValue;
+    private IReadOnlyList<WorldClockRow> _world = [];
+    private bool _choosingZone;
+
+    protected override void OnInitialized()
+    {
+        TimeZones.Changed += OnZonesChanged;
+        Refresh();
+        _timer = TimeZones.TimeProvider.CreateTimer(
+            _ => _ = InvokeAsync(() => { Refresh(); StateHasChanged(); }),
+            null, TimeSpan.FromMilliseconds(100), TimeSpan.FromMilliseconds(100));
+    }
+
+    public void Dispose()
+    {
+        TimeZones.Changed -= OnZonesChanged;
+        _timer?.Dispose();
+    }
+
+    private static string Css(double value) => value.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+
+    private void Refresh()
+    {
+        DateTimeOffset now = TimeZones.UtcNow;
+        TimeZoneInfo zone = TimeZones.Zone;
+        var reading = NeravelDateTime.FromInstant(now, zone);
+
+        _face = ClockFace.For(reading.Time);
+        _civilTime = CivilText.Time(TimeOnly.FromDateTime(TimeZoneInfo.ConvertTime(now, zone).DateTime));
+
+        if (_todayDate != reading.Date)
+        {
+            _todayDate = reading.Date;
+            _today = DateDescription.For(reading.Date);
+            _mondays = MonthWeekdays.Describe(MonthWeekdays.InMonthOf(reading.Date, DayOfWeek.Monday));
+        }
+
+        if (now - _summaryAt >= SummaryInterval || now < _summaryAt)
+        {
+            _summary = _face.Summary;
+            _summaryAt = now;
+        }
+
+        _world = TimeZones.WorldZoneIds
+            .Select(id => (Id: id, Zone: City.TryFindZone(id)))
+            .Where(pair => pair.Zone is not null && pair.Id != zone.Id)
+            .Select(pair => WorldClockRow.For(now, pair.Zone!, City.DisplayName(pair.Id)))
+            .Prepend(WorldClockRow.For(now, zone, City.DisplayName(zone.Id), isHome: true))
+            .ToArray();
+    }
+
+    private void OnZonesChanged() => _ = InvokeAsync(() => { Refresh(); StateHasChanged(); });
+
+    private async Task AddCity(ChangeEventArgs e)
+    {
+        if (e.Value is string id && id.Length > 0)
+        {
+            await TimeZones.AddWorldZoneAsync(id);
+        }
+    }
+
+    private async Task ChooseZone(ChangeEventArgs e)
+    {
+        await TimeZones.SetZoneAsync(e.Value as string);
+        _choosingZone = false;
+    }
+}

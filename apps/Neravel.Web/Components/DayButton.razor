@@ -1,0 +1,34 @@
+@* One tappable day in the calendar: the Neravel day large, the everyday date small. *@
+<button type="button" class="@CssClass" aria-pressed="@(Selected ? "true" : "false")" aria-label="@Label"
+        @onclick="() => OnSelect.InvokeAsync(Cell.Date)">
+    <span class="day-number">@(ShowCode ? Cell.Code : Cell.DayText)</span>
+    <span class="day-civil">@Cell.CivilText</span>
+    @if (Cell.IsToday)
+    {
+        <span class="day-today">Today</span>
+    }
+</button>
+
+@code {
+    /// <summary>The day.</summary>
+    [Parameter, EditorRequired]
+    public CalendarCell Cell { get; set; } = default!;
+
+    /// <summary>Whether its details are showing.</summary>
+    [Parameter]
+    public bool Selected { get; set; }
+
+    /// <summary>Show "Z15" rather than "15".</summary>
+    [Parameter]
+    public bool ShowCode { get; set; }
+
+    /// <summary>Called with the date when tapped.</summary>
+    [Parameter]
+    public EventCallback<NeravelDate> OnSelect { get; set; }
+
+    private string CssClass =>
+        "day" + (Cell.IsToday ? " today" : "") + (Selected ? " selected" : "") + (Cell.IsWeekend ? " weekend" : "");
+
+    private string Label =>
+        $"{Cell.Code}, {Cell.Description.Weekday} {Cell.Description.CivilDate}{(Cell.IsToday ? ", today" : "")}";
+}

@@ -1,0 +1,15 @@
+@* A plain message under a field, linked to it by aria-describedby. Renders nothing when there is no message. *@
+@if (Message is not null)
+{
+    <p id="@Id" class="error">@Message</p>
+}
+
+@code {
+    /// <summary>The element ID that the field's aria-describedby names.</summary>
+    [Parameter, EditorRequired]
+    public string Id { get; set; } = string.Empty;
+
+    /// <summary>The message, or null for none.</summary>
+    [Parameter]
+    public string? Message { get; set; }
+}

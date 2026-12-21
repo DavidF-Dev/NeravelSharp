@@ -1,0 +1,173 @@
+@page "/learn"
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+
+<PageTitle>Neravel · Learn</PageTitle>
+
+<article class="learn">
+    <h1>How Neravel works</h1>
+    <p class="lead">Neravel is a calendar and a clock built on round numbers. Here is all of it, in plain words.</p>
+
+    <nav class="toc" aria-label="On this page">
+        <ul>
+            <li><a href="learn#brief">The idea in brief</a></li>
+            <li><a href="learn#calendar">The calendar</a></li>
+            <li><a href="learn#threshold">Threshold days</a></li>
+            <li><a href="learn#weekdays">Weekdays</a></li>
+            <li><a href="learn#clock">The clock</a></li>
+            <li><a href="learn#percent">Percentages</a></li>
+            <li><a href="learn#pairs">Paired months</a></li>
+            <li><a href="learn#zones">Time zones</a></li>
+        </ul>
+    </nav>
+
+    <section id="brief">
+        <h2>The idea in brief</h2>
+        <h3>An hour can be a percentage</h3>
+        <p>A Neravel day has 100 hours. So the hour tells you how much of the day has gone: at Neravel hour 62, the day is 62% done.</p>
+        <h3>A month can always have two Mondays</h3>
+        <p>Every month is exactly 14 days, which is two weeks. So every month has two of each weekday, always.</p>
+        <h3>A tick can mark a millionth of a day</h3>
+        <p>The smallest Neravel unit, the tick, is one millionth of a day. Six digits name every tick from midnight to midnight.</p>
+    </section>
+
+    <section id="calendar">
+        <h2>The calendar</h2>
+        <p>The year is the same as the everyday year. It is split into 26 months, lettered A to Z, of 14 days each. 1 January is always <code class="neravel">A01</code>, and 15 January is always <code class="neravel">B01</code>.</p>
+        <p>Each month also has a name you can say aloud:</p>
+        <div class="table-scroll">
+            <table class="months-table">
+                <caption class="visually-hidden">The 26 months and their names</caption>
+                <tbody>
+                    @foreach (var half in new[] { MonthText.All.Take(13), MonthText.All.Skip(13) })
+                    {
+                        <tr>
+                            @foreach (var month in half)
+                            {
+                                <td><strong>@month.GetLetter()</strong><br />@month.GetSpokenName()</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <h3>Reading a date</h3>
+        <p>Dates come in two short forms. Take @_example.CivilDate:</p>
+        <ul>
+            <li><code class="neravel">@_example.Sortable</code> is year, month letter, day. It sorts in order, so it is the one to store.</li>
+            <li><code class="neravel">@_example.Display</code> is day, month letter, two-digit year. It is shorter to read.</li>
+        </ul>
+        <p>In words, it is <strong>@_example.InWords</strong>: day 1 of month @_example.MonthLabel.</p>
+    </section>
+
+    <section id="threshold">
+        <h2>Threshold days</h2>
+        <p>26 months of 14 days make 364 days. A year has 365, or 366 in a leap year, so one or two days are left over. These are threshold days. They close the year.</p>
+        <p>They keep the letter Z and carry on its numbering, as <code class="neravel">Z15</code> and <code class="neravel">Z16</code>, but they belong to no month.</p>
+        <ul>
+            @foreach (var end in LearnFacts.YearEnds)
+            {
+                <li>@end.CivilDate is <code class="neravel">@end.Sortable</code> (@end.PositionLabel.ToLowerInvariant())</li>
+            }
+        </ul>
+        <p>Weekdays carry on through them as normal.</p>
+    </section>
+
+    <section id="weekdays">
+        <h2>Weekdays</h2>
+        <p>Weekdays are the ordinary ones. Because 14 days is two weeks, every month has two of each, and every month of a year starts on the same weekday.</p>
+        <p>At New Year the starting weekday moves on, by one day after a common year or two after a leap year, because of the threshold days:</p>
+        <ul>
+            @foreach (var year in LearnFacts.NewYears)
+            {
+                <li>@year.Year starts on a <strong>@year.Weekday</strong> and ends with @year.ThresholdDays threshold @(year.ThresholdDays == 1 ? "day" : "days").</li>
+            }
+        </ul>
+    </section>
+
+    <section id="clock">
+        <h2>The clock</h2>
+        <p>A day has 100 Neravel hours. Each hour has 100 Neravel minutes, and each minute has 100 ticks. That makes 1 000 000 ticks in a day.</p>
+        <table class="compare">
+            <thead>
+                <tr><th scope="col">Neravel</th><th scope="col">Everyday clock</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var unit in LearnFacts.Units)
+                {
+                    <tr><td>@unit.Unit</td><td>@unit.Civil</td></tr>
+                }
+            </tbody>
+        </table>
+        <p>Some landmarks:</p>
+        <table class="compare">
+            <thead>
+                <tr><th scope="col">Everyday clock</th><th scope="col">Neravel</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var landmark in LearnFacts.Landmarks)
+                {
+                    <tr><td class="num">@landmark.Civil</td><td><code class="neravel">@landmark.Neravel</code></td></tr>
+                }
+            </tbody>
+        </table>
+        <p>A time can be written with all six digits: 15:00 is <code class="neravel">@_exampleFace.Standard</code>, the tick of the day. Lengths of time work the same way: a 90-minute film lasts @LearnFacts.FilmInNeravelHours Neravel hours.</p>
+    </section>
+
+    <section id="percent">
+        <h2>Percentages</h2>
+        <p>The Neravel hour <em>is</em> the percentage of the day that has passed. When the clock reads <code class="neravel">@_exampleFace.HoursAndMinutes</code>, @_exampleFace.PercentText of the day is gone, and the rest is still to come.</p>
+        <p>So you can tell at a glance how far through the day you are: 25 is a quarter, 50 is midday, 75 is three quarters.</p>
+    </section>
+
+    <section id="pairs">
+        <h2>Paired months</h2>
+        <p>Two neighbouring months make a pair: A+B, C+D, and so on to Y+Z. That is 13 pairs a year. A pair is 28 days with four of every weekday.</p>
+        <p>Pairs help with reports. A single month can be thrown out by a holiday or two; a pair is longer, so its totals are steadier, and every pair has the same number of each weekday to compare. Threshold days belong to no pair.</p>
+    </section>
+
+    <section id="zones">
+        <h2>Time zones</h2>
+        <p>A Neravel reading is what a wall clock shows, like any clock. The same moment reads differently in each city. Here is noon on 15 January 2027 in London:</p>
+        <table class="compare">
+            <thead>
+                <tr><th scope="col">City</th><th scope="col">Neravel</th><th scope="col">Everyday clock</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var example in _zones)
+                {
+                    <tr><td>@example.City</td><td><code class="neravel">@example.Reading</code></td><td class="num">@example.Civil</td></tr>
+                }
+            </tbody>
+        </table>
+        <p>When clocks go forward or back for summer time, Neravel readings jump with them: some readings are skipped and some happen twice, as on any clock.</p>
+    </section>
+
+    <section id="source">
+        <h2>Where it comes from</h2>
+        <p>Neravel is a proposed system. This app runs the open-source NeravelSharp library in your browser; every date and time on these pages is worked out by it.</p>
+    </section>
+</article>
+
+@code {
+    private readonly DateDescription _example = DateDescription.For(LearnFacts.ExampleDate);
+    private readonly ClockFace _exampleFace = ClockFace.For(LearnFacts.ExampleTime);
+    private IReadOnlyList<ZoneExample> _zones = [];
+
+    protected override void OnInitialized() => _zones = LearnFacts.ZoneExamples();
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+        {
+            return;
+        }
+
+        string uri = Navigation.Uri;
+        int hash = uri.IndexOf('#', StringComparison.Ordinal);
+        if (hash >= 0 && hash < uri.Length - 1)
+        {
+            await JS.InvokeVoidAsync("neravelPage.scrollToId", uri[(hash + 1)..]);
+        }
+    }
+}

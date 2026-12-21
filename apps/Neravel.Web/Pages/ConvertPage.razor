@@ -1,0 +1,190 @@
+@page "/convert"
+@inject TimeZoneService TimeZones
+
+<PageTitle>Neravel · Convert</PageTitle>
+
+<h1>Convert</h1>
+<p class="lead">Type on either side. The other side follows as you type.</p>
+
+<section class="card converter" aria-labelledby="date-heading">
+    <h2 id="date-heading">Date</h2>
+    <div class="converter-sides">
+        <fieldset>
+            <legend>Everyday date</legend>
+            <div class="field">
+                <label for="civil-date">Date</label>
+                <input id="civil-date" type="date" min="0001-01-01" max="9999-12-31" value="@_date.CivilText"
+                       aria-invalid="@Invalid(_date.CivilError)" aria-describedby="@Described(_date.CivilError, "civil-date-error")"
+                       @oninput="e => _date.SetCivil(e.Value as string)" />
+                <FieldError Id="civil-date-error" Message="@_date.CivilError" />
+            </div>
+        </fieldset>
+        <span class="converter-arrow" aria-hidden="true"><Icon Name="arrows" /></span>
+        <fieldset>
+            <legend>Neravel date</legend>
+            <div class="field-row">
+                <div class="field">
+                    <label for="neravel-year">Year</label>
+                    <input id="neravel-year" type="text" inputmode="numeric" autocomplete="off" class="narrow" value="@_date.YearText"
+                           aria-invalid="@Invalid(_date.YearError)" aria-describedby="@Described(_date.YearError, "neravel-year-error")"
+                           @oninput="e => _date.SetYear(e.Value as string)" />
+                </div>
+                <div class="field">
+                    <label for="neravel-month">Month</label>
+                    <select id="neravel-month" value="@_date.Month" @onchange="e => _date.SetMonth(Enum.Parse<NeravelMonth>((string)e.Value!))">
+                        @foreach (var month in MonthText.All)
+                        {
+                            <option value="@month">@MonthText.Label(month)</option>
+                        }
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="neravel-day">Day</label>
+                    <select id="neravel-day" value="@_date.Day" @onchange="e => _date.SetDay(int.Parse((string)e.Value!, System.Globalization.CultureInfo.InvariantCulture))">
+                        @foreach (int day in _date.DayOptions)
+                        {
+                            <option value="@day">@(day > 14 ? $"{day} (threshold)" : day.ToString("00", System.Globalization.CultureInfo.InvariantCulture))</option>
+                        }
+                    </select>
+                </div>
+            </div>
+            <FieldError Id="neravel-year-error" Message="@_date.YearError" />
+        </fieldset>
+    </div>
+    <div class="result" aria-live="polite">
+        <p class="result-main">@_date.Description.InWords</p>
+        <p><code class="neravel">@_date.Description.Sortable</code> · <code class="neravel">@_date.Description.Display</code> · @_date.Description.Weekday · @_date.Description.CivilDate</p>
+        @if (_date.Description.IsThreshold)
+        {
+            <p class="muted">A threshold day: one of the year's leftover days, outside every month.</p>
+        }
+    </div>
+</section>
+
+<section class="card converter" aria-labelledby="time-heading">
+    <h2 id="time-heading">Time of day</h2>
+    <div class="converter-sides">
+        <fieldset>
+            <legend>Everyday time</legend>
+            <div class="field">
+                <label for="civil-time">Time</label>
+                <input id="civil-time" type="time" step="1" value="@_time.CivilText"
+                       aria-invalid="@Invalid(_time.CivilError)" aria-describedby="@Described(_time.CivilError, "civil-time-error")"
+                       @oninput="e => _time.SetCivil(e.Value as string)" />
+                <FieldError Id="civil-time-error" Message="@_time.CivilError" />
+            </div>
+        </fieldset>
+        <span class="converter-arrow" aria-hidden="true"><Icon Name="arrows" /></span>
+        <fieldset>
+            <legend>Neravel time</legend>
+            <div class="field-row">
+                <div class="field">
+                    <label for="neravel-hours">Hours</label>
+                    <input id="neravel-hours" type="text" inputmode="numeric" autocomplete="off" class="tiny" value="@_time.HourText"
+                           aria-invalid="@Invalid(_time.HourError)" aria-describedby="@Described(_time.HourError, "neravel-hours-error")"
+                           @oninput="e => _time.SetHour(e.Value as string)" />
+                </div>
+                <div class="field">
+                    <label for="neravel-minutes">Minutes</label>
+                    <input id="neravel-minutes" type="text" inputmode="numeric" autocomplete="off" class="tiny" value="@_time.MinuteText"
+                           aria-invalid="@Invalid(_time.MinuteError)" aria-describedby="@Described(_time.MinuteError, "neravel-minutes-error")"
+                           @oninput="e => _time.SetMinute(e.Value as string)" />
+                </div>
+                <div class="field">
+                    <label for="neravel-ticks">Ticks</label>
+                    <input id="neravel-ticks" type="text" inputmode="numeric" autocomplete="off" class="tiny" value="@_time.TickText"
+                           aria-invalid="@Invalid(_time.TickError)" aria-describedby="@Described(_time.TickError, "neravel-ticks-error")"
+                           @oninput="e => _time.SetTick(e.Value as string)" />
+                </div>
+            </div>
+            <FieldError Id="neravel-hours-error" Message="@_time.HourError" />
+            <FieldError Id="neravel-minutes-error" Message="@_time.MinuteError" />
+            <FieldError Id="neravel-ticks-error" Message="@_time.TickError" />
+        </fieldset>
+    </div>
+    <div class="field">
+        <label for="percent">Share of the day: <strong>@_time.Face.PercentText</strong></label>
+        <input id="percent" type="range" min="0" max="100" step="0.01" value="@_time.PercentText"
+               aria-valuetext="@($"{_time.Face.PercentText} of the day")"
+               @oninput="e => _time.SetPercent(e.Value as string)" />
+    </div>
+    <div class="result" aria-live="polite">
+        <p class="result-main"><span class="num">@_time.Face.HoursAndMinutes</span><span class="clock-ticks">@_time.Face.TickSuffix</span></p>
+        <p><code class="neravel">@_time.Face.Standard</code> · <code class="neravel">@_time.Face.HoursAndMinutes</code> · @_time.Face.PercentText</p>
+        <p class="muted">Exact everyday time: <span class="num">@_time.CivilExact</span></p>
+    </div>
+    <p class="note">A tick lasts 86.4 milliseconds, less than a second. So a Neravel time can start part-way through an everyday second, and its everyday time may show a fraction of a second.</p>
+</section>
+
+<section class="card converter" aria-labelledby="duration-heading">
+    <h2 id="duration-heading">How long is …</h2>
+    <div class="presets" role="group" aria-label="Examples">
+        @foreach (var preset in DurationPreset.All)
+        {
+            <button type="button" class="button small" @onclick="() => _duration.SetCivil(preset.Length)">@preset.Name</button>
+        }
+    </div>
+    <div class="converter-sides">
+        <fieldset>
+            <legend>Everyday length</legend>
+            <div class="field-row">
+                <div class="field">
+                    <label for="civil-hours">Hours</label>
+                    <input id="civil-hours" type="text" inputmode="numeric" autocomplete="off" class="narrow" value="@_duration.HoursText"
+                           aria-invalid="@Invalid(_duration.HoursError)" aria-describedby="@Described(_duration.HoursError, "civil-hours-error")"
+                           @oninput="e => _duration.SetHours(e.Value as string)" />
+                </div>
+                <div class="field">
+                    <label for="civil-minutes">Minutes</label>
+                    <input id="civil-minutes" type="text" inputmode="numeric" autocomplete="off" class="tiny" value="@_duration.MinutesText"
+                           aria-invalid="@Invalid(_duration.MinutesError)" aria-describedby="@Described(_duration.MinutesError, "civil-minutes-error")"
+                           @oninput="e => _duration.SetMinutes(e.Value as string)" />
+                </div>
+            </div>
+            <FieldError Id="civil-hours-error" Message="@_duration.HoursError" />
+            <FieldError Id="civil-minutes-error" Message="@_duration.MinutesError" />
+        </fieldset>
+        <span class="converter-arrow" aria-hidden="true"><Icon Name="arrows" /></span>
+        <fieldset>
+            <legend>Neravel length</legend>
+            <div class="field">
+                <label for="neravel-length">Neravel hours</label>
+                <input id="neravel-length" type="text" inputmode="decimal" autocomplete="off" class="narrow" value="@_duration.NeravelHoursText"
+                       aria-invalid="@Invalid(_duration.NeravelHoursError)" aria-describedby="@Described(_duration.NeravelHoursError, "neravel-length-error")"
+                       @oninput="e => _duration.SetNeravelHours(e.Value as string)" />
+                <FieldError Id="neravel-length-error" Message="@_duration.NeravelHoursError" />
+            </div>
+        </fieldset>
+    </div>
+    <div class="result" aria-live="polite">
+        <dl class="details compact">
+            <div><dt>Neravel hours</dt><dd class="num">@_duration.NeravelHours</dd></div>
+            <div><dt>Neravel minutes</dt><dd class="num">@_duration.NeravelMinutes</dd></div>
+            <div><dt>Ticks</dt><dd class="num">@_duration.Ticks</dd></div>
+            <div><dt>Share of a day</dt><dd class="num">@_duration.PercentOfDay</dd></div>
+            <div><dt>Everyday length</dt><dd class="num">@_duration.CivilLength</dd></div>
+        </dl>
+        @if (_duration.IsRounded)
+        {
+            <p class="muted">This length is not a whole number of ticks, so it is rounded down to the tick.</p>
+        }
+    </div>
+    <p class="note">One Neravel hour is 1% of a day: 14.4 minutes.</p>
+</section>
+
+@code {
+    private DateConverter _date = new(default);
+    private TimeConverter _time = new(NeravelTime.Midnight);
+    private DurationConverter _duration = new(DurationPreset.All[0].Length);
+
+    protected override void OnInitialized()
+    {
+        NeravelDateTime now = TimeZones.Clock.Now;
+        _date = new DateConverter(now.Date);
+        _time = new TimeConverter(now.Time);
+    }
+
+    private static string Invalid(string? error) => error is null ? "false" : "true";
+
+    private static string? Described(string? error, string id) => error is null ? null : id;
+}

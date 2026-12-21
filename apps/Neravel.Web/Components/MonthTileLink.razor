@@ -1,0 +1,16 @@
+@* A month in the year overview. Opens that month in the calendar. *@
+<a class="@(Tile.IsCurrent ? "tile current" : "tile")" href="@($"calendar?year={Tile.Year}&month={Tile.Month.GetLetter()}")"
+   aria-current="@(Tile.IsCurrent ? "date" : null)">
+    <span class="tile-label">@Tile.Label</span>
+    <span class="tile-range">@Tile.CivilRange</span>
+    @if (Tile.IsCurrent)
+    {
+        <span class="day-today">This month</span>
+    }
+</a>
+
+@code {
+    /// <summary>The month.</summary>
+    [Parameter, EditorRequired]
+    public MonthTile Tile { get; set; } = default!;
+}

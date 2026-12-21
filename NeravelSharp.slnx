@@ -33,5 +33,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Neravel.Tests/Neravel.Tests.csproj" />
+    <Project Path="tests/Neravel.Web.Tests/Neravel.Web.Tests.csproj" />
   </Folder>
 </Solution>

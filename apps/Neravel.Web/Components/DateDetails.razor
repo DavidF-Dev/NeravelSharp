@@ -1,0 +1,41 @@
+@* A Neravel date in all its forms, with the everyday date beside it. *@
+<dl class="details">
+    <div>
+        <dt>In words</dt>
+        <dd>@Date.InWords</dd>
+    </div>
+    <div>
+        <dt>Sorts in order</dt>
+        <dd><code class="neravel">@Date.Sortable</code></dd>
+    </div>
+    <div>
+        <dt>Short form</dt>
+        <dd><code class="neravel">@Date.Display</code></dd>
+    </div>
+    <div>
+        <dt>Month</dt>
+        <dd>@(Date.IsThreshold ? "None: a threshold day after " + Date.MonthLabel : Date.MonthLabel)</dd>
+    </div>
+    <div>
+        <dt>Weekday</dt>
+        <dd>@Date.Weekday</dd>
+    </div>
+    <div>
+        <dt>Everyday date</dt>
+        <dd>@Date.CivilDate</dd>
+    </div>
+    <div>
+        <dt>Day of the year</dt>
+        <dd>@Date.DayOfYearLabel</dd>
+    </div>
+    <div>
+        <dt>Pair</dt>
+        <dd>@(Date.PairLabel ?? "None: threshold days belong to no pair")</dd>
+    </div>
+</dl>
+
+@code {
+    /// <summary>The date to show.</summary>
+    [Parameter, EditorRequired]
+    public DateDescription Date { get; set; } = default!;
+}
