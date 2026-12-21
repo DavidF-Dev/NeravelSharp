@@ -18,6 +18,7 @@
     <Description>Dates, times and durations in the Neravel system: 26 fourteen-day months and a clock of a million ticks a day. An independent implementation, not affiliated with Neravel's authors.</Description>
     <PackageTags>neravel;calendar;time;date;decimal-time</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReleaseNotes>https://github.com/DavidF-Dev/NeravelSharp/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>

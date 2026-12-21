@@ -33,7 +33,7 @@ var now = NeravelClock.System.Now;        // the current reading in the local ti
 
 ## Documentation
 
-Start with [Getting started](docs/getting-started.md), or see the [documentation index](docs/README.md).
+Start with [Getting started](docs/getting-started.md), or see the [documentation index](docs/README.md). What changed in each version is in the [changelog](CHANGELOG.md).
 
 **Status:** version 0.1. Releases are on [GitHub](https://github.com/DavidF-Dev/NeravelSharp/releases); not on NuGet yet.
 

@@ -11,6 +11,7 @@
     <Description>Neravel dates and times on the command line.</Description>
     <Authors>David F Dev</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReleaseNotes>https://github.com/DavidF-Dev/NeravelSharp/blob/main/CHANGELOG.md</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>

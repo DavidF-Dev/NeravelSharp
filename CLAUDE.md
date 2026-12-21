@@ -55,6 +55,7 @@ These rules are for the library, `src/Neravel`. The apps follow the Apps section
 
 ## Documentation
 
+- Record changes users would notice under `## [Unreleased]` in `CHANGELOG.md`, in the same change: Added, Changed, Fixed or Removed, one plain line each. Prefix command-line and web app entries with `Command line:` or `Web app:`. Mark breaking changes.
 - User documentation is Markdown in `docs/`, readable in both Obsidian and VS Code: standard relative links (`[Formatting](formatting.md)`), no `[[wikilinks]]`.
 - Update the relevant page in the same change as the behaviour it describes.
 - Plain, short sentences. Examples use real values that the tests also check.
@@ -67,8 +68,8 @@ These rules are for the library, `src/Neravel`. The apps follow the Apps section
 ## Releases
 
 - One version for the library and the tool, in `Directory.Build.props`. Semantic versioning; stay below 1.0 until the public API has settled.
-- To release: update the version, commit, tag that commit `vX.Y.Z`, and push the tag. Tag and push only when asked.
-- `.github/workflows/release.yml` runs on the tag: it tests on all three platforms, checks the tag matches the version, and creates a GitHub release with the library and tool packages and the web app as a zip. A version with a suffix (`1.0.0-rc.1`) becomes a pre-release.
+- To release: rename `## [Unreleased]` in `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD` and start a new empty `Unreleased` above it, update the link list at the bottom, set the version, commit, tag that commit `vX.Y.Z`, and push the tag. Tag and push only when asked.
+- `.github/workflows/release.yml` runs on the tag: it tests on all three platforms, checks the tag matches the version, and creates a GitHub release with the library and tool packages and the web app as a zip. The release notes are that version's section of `CHANGELOG.md`; the release fails if it is missing. A version with a suffix (`1.0.0-rc.1`) becomes a pre-release.
 - A release does not deploy the web app or publish to NuGet.
 
 ## Commands

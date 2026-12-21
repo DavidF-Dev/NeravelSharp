@@ -78,6 +78,21 @@ jobs:
           dotnet publish apps/Neravel.Web/Neravel.Web.csproj --configuration Release --output web
           (cd web/wwwroot && zip -qr "../../artifacts/neravel-web-${{ steps.version.outputs.version }}.zip" .)
 
+      # The release notes are this version's section of CHANGELOG.md, up to the next heading or the link list.
+      - name: Read the release notes
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v heading="## [$VERSION]" '
+            index($0, heading) == 1 { found = 1; next }
+            found && (/^## / || /^\[[^]]+\]: /) { exit }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::CHANGELOG.md has no notes under a heading for [$VERSION]."
+            exit 1
+          fi
+
       # A version with a suffix, such as 1.0.0-rc.1, is marked as a pre-release.
       - name: Create release
         env:
@@ -87,4 +102,4 @@ jobs:
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" artifacts/* \
-            --verify-tag --generate-notes --title "NeravelSharp $VERSION" $prerelease
+            --verify-tag --notes-file release-notes.md --title "NeravelSharp $VERSION" $prerelease
