@@ -10,11 +10,11 @@ The tool needs the .NET 10 runtime. Build the package and install it from the fo
 
 ```powershell
 dotnet pack apps/Neravel.Cli -c Release -o artifacts
-dotnet tool install --global Neravel.Cli --add-source artifacts
+dotnet tool install --global NeravelSharp.Cli --add-source artifacts
 neravel
 ```
 
-To update, run `dotnet tool update --global Neravel.Cli --add-source artifacts`. To remove it, run `dotnet tool uninstall --global Neravel.Cli`.
+To update, run `dotnet tool update --global NeravelSharp.Cli --add-source artifacts`. To remove it, run `dotnet tool uninstall --global NeravelSharp.Cli`.
 
 CI also builds the package, in the `packages` artifact.
 

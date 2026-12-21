@@ -1,4 +1,4 @@
-# Neravel for .NET documentation
+# NeravelSharp documentation
 
 Neravel splits the year into 26 lettered months of 14 days, and the day into a million ticks. This library brings those dates, times and durations to .NET.
 

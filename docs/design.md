@@ -1,4 +1,4 @@
-# Neravel for .NET — design specification
+# NeravelSharp — design specification
 
 Status: implemented. Version 0.1; the public API is unshipped until 1.0.
 
@@ -51,8 +51,8 @@ The Neravel rules themselves are summarised in [specification.md](specification.
 | 12 | Two-digit years | Parsing `14A27` requires an explicit century rule. The sortable form needs none. |
 | 13 | Culture | All formatting is culture-invariant. `IFormatProvider` arguments are accepted and ignored. |
 | 14 | Clock changes | Repeated local time resolves to the earlier occurrence; skipped local time shifts forward by the gap. Either can be set to throw. |
-| 15 | Packaging | Package and namespace `Neravel`, MIT licence, version 0.1, targets `net8.0` and `net10.0`, no dependencies. JSON converters in the main package. |
-| 16 | Repository | [github.com/DavidF-Dev/NeravelSharp](https://github.com/DavidF-Dev/NeravelSharp). CI builds and tests on Linux, Windows and macOS. Not published to NuGet yet. |
+| 15 | Packaging | Package ID `NeravelSharp` (the tool: `NeravelSharp.Cli`), namespace `Neravel`. An independent implementation does not take the plain `Neravel` ID. MIT licence, version 0.1, targets `net8.0` and `net10.0`, no dependencies. JSON converters in the main package. |
+| 16 | Repository | [github.com/DavidF-Dev/NeravelSharp](https://github.com/DavidF-Dev/NeravelSharp). CI builds and tests on Linux, Windows and macOS, and deploys the web app to GitHub Pages once the repository is public. Not published to NuGet yet. |
 
 ## Public API
 
@@ -405,4 +405,4 @@ The repository `README.md` gives a short overview and links into `docs/`.
 
 ## Open items
 
-- Confirm the `Neravel` package ID is available on NuGet before the first release.
+- Confirm the `NeravelSharp` and `NeravelSharp.Cli` package IDs are available on NuGet before the first release.

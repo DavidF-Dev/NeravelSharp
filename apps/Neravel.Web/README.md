@@ -47,11 +47,10 @@ The site is the static files in `web/wwwroot`. CI publishes them as the `web-app
 Any static file host works. Two things to know:
 
 - **Deep links.** The app has its own routes (`/calendar`, `/year` …). The host must answer unknown paths with `index.html`, or reloading such a page gives a 404. On hosts without that setting, copy `index.html` to `404.html`.
-- **Sub-paths.** The app expects to live at the root of its site. To host it under a path such as `https://example.org/neravel/`, change `<base href="/" />` in `wwwroot/index.html` to `<base href="/neravel/" />`, and `const base = "/"` in `wwwroot/service-worker.published.js` to `"/neravel/"`.
+- **Sub-paths.** The app expects to live at the root of its site. To host it under a path such as `https://example.org/neravel/`, change `<base href="/" />` in `wwwroot/index.html` to `<base href="/neravel/" />` before publishing. The service worker finds the path by itself.
 
 ### GitHub Pages
 
-GitHub Pages serves a project site from a sub-path (`https://<user>.github.io/<repository>/`), so change the base path as above. Also:
+CI deploys the app to GitHub Pages on every push to `main`, once the repository is public. The `pages` job sets the base path from the Pages settings, so a project site (`https://<user>.github.io/<repository>/`) and a custom domain both work, and it copies `index.html` to `404.html` for deep links. While the repository is private the job is skipped.
 
-- Add an empty `.nojekyll` file next to `index.html`, so that Pages serves the `_framework` folder.
-- Copy `index.html` to `404.html` for deep links.
+To switch it on, make the repository public, then in its settings under **Pages** set **Source** to **GitHub Actions**. The next push to `main` deploys the app.

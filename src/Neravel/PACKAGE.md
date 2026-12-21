@@ -1,8 +1,10 @@
-# Neravel
+# NeravelSharp
 
-Dates, times and durations in the Neravel system, for .NET 8 and .NET 10.
+Dates, times and durations in the [Neravel](http://neravel.com/) system, for .NET 8 and .NET 10. NeravelSharp is an independent implementation, not affiliated with Neravel's authors.
 
 > An hour can be a percentage. A month can always have two Mondays. A tick can mark a millionth of a day.
+>
+> — [The Neravel manifesto](http://neravel.com/manifesto.html)
 
 - **Calendar.** The Gregorian year is split into 26 months, A to Z, of 14 days each. One or two threshold days, `Z15` and `Z16`, close the year. Every month has two of each weekday.
 - **Clock.** A day has 100 Neravel hours of 100 minutes of 100 ticks. An hour is 1% of the day; a tick is a millionth of it, or 86.4 ms.
@@ -10,7 +12,7 @@ Dates, times and durations in the Neravel system, for .NET 8 and .NET 10.
 ## Install
 
 ```powershell
-dotnet add package Neravel
+dotnet add package NeravelSharp
 ```
 
 The package has no dependencies.

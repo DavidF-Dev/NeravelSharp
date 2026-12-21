@@ -61,7 +61,7 @@ These rules are for the library, `src/Neravel`. The apps follow the Apps section
 
 ## Continuous integration
 
-- `.github/workflows/ci.yml` builds and tests on Linux, Windows and macOS, then packs the library and the command-line tool and publishes the web app as artifacts. Keep it passing on all three.
+- `.github/workflows/ci.yml` builds and tests on Linux, Windows and macOS, then packs the library and the command-line tool and publishes the web app as artifacts. On a push to `main` of a public repository it also deploys the web app to GitHub Pages. Keep it passing on all three.
 
 ## Commands
 

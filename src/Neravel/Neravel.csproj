@@ -9,14 +9,14 @@
 
   <PropertyGroup Label="Package">
     <IsPackable>true</IsPackable>
-    <PackageId>Neravel</PackageId>
+    <PackageId>NeravelSharp</PackageId>
     <Version>0.1.0</Version>
     <Authors>David F Dev</Authors>
     <Copyright>Copyright (c) 2026 David F Dev</Copyright>
     <PackageProjectUrl>https://github.com/DavidF-Dev/NeravelSharp</PackageProjectUrl>
     <RepositoryUrl>https://github.com/DavidF-Dev/NeravelSharp.git</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <Description>Dates, times and durations in the Neravel system: 26 fourteen-day months and a clock of a million ticks a day.</Description>
+    <Description>Dates, times and durations in the Neravel system: 26 fourteen-day months and a clock of a million ticks a day. An independent implementation, not affiliated with Neravel's authors.</Description>
     <PackageTags>neravel;calendar;time;date;decimal-time</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>PACKAGE.md</PackageReadmeFile>
