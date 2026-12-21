@@ -42,7 +42,7 @@ Start with [Getting started](docs/getting-started.md), or see the [documentation
 Two apps built on the library live in [`apps/`](apps):
 
 - [Command line](apps/Neravel.Cli/README.md): the `neravel` dotnet tool.
-- [Web app](apps/Neravel.Web/README.md): the Neravel clock in a browser, installable on phones.
+- [Web app](apps/Neravel.Web/README.md): the Neravel clock in a browser, installable on phones. Live at [neravel.davidfdev.com](https://neravel.davidfdev.com/).
 
 ## About Neravel
 

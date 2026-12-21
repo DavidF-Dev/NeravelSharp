@@ -2,6 +2,8 @@
 
 A friendly showcase of the Neravel clock and calendar, for people who have never heard of it. It is a Blazor WebAssembly app that runs the NeravelSharp library in the browser. It is a progressive web app: it can be installed on a phone or desktop and works offline.
 
+**Live at [neravel.davidfdev.com](https://neravel.davidfdev.com/).**
+
 The agreed design is [DESIGN.md](DESIGN.md).
 
 ## What it shows
@@ -51,6 +53,8 @@ Any static file host works. Two things to know:
 
 ### GitHub Pages
 
-CI deploys the app to GitHub Pages on every push to `main`, once the repository is public. The `pages` job sets the base path from the Pages settings, so a project site (`https://<user>.github.io/<repository>/`) and a custom domain both work, and it copies `index.html` to `404.html` for deep links. While the repository is private the job is skipped.
+The app is hosted on GitHub Pages at the custom domain `neravel.davidfdev.com`, a DNS CNAME record pointing to `davidf-dev.github.io`.
 
-To switch it on, make the repository public, then in its settings under **Pages** set **Source** to **GitHub Actions**. The next push to `main` deploys the app.
+Deploying is manual, so the live site changes only when you choose. In the repository's **Actions** tab, open **Deploy web app** and choose **Run workflow** on `main`. It builds and tests the solution, then publishes and deploys the app. From a terminal: `gh workflow run deploy.yml`.
+
+The workflow sets the base path from the Pages settings, so the custom domain and a project site (`https://<user>.github.io/<repository>/`) both work, and it copies `index.html` to `404.html` for deep links.
