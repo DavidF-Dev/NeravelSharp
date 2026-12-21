@@ -1,6 +1,7 @@
 ﻿@inherits LayoutComponentBase
 @implements IDisposable
 @inject TimeZoneService TimeZones
+@inject NavigationManager Navigation
 
 <header class="site-header">
     <div class="site-header-inner">
@@ -27,17 +28,30 @@
 </main>
 
 <footer class="site-footer">
-    <p>Neravel clock · Runs the open-source NeravelSharp library in your browser · <a href="learn">How it works</a></p>
+    <p>
+        Neravel clock · Runs the open-source NeravelSharp library in your browser
+        @if (!CurrentPage.Is(Navigation, "learn"))
+        {
+            <text> · <a href="learn">How it works</a></text>
+        }
+    </p>
 </footer>
 
 @code {
     protected override async Task OnInitializedAsync()
     {
         TimeZones.Changed += OnChanged;
+        Navigation.LocationChanged += OnLocationChanged;
         await TimeZones.InitializeAsync();
     }
 
-    public void Dispose() => TimeZones.Changed -= OnChanged;
+    public void Dispose()
+    {
+        TimeZones.Changed -= OnChanged;
+        Navigation.LocationChanged -= OnLocationChanged;
+    }
 
     private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => StateHasChanged();
 }

@@ -32,7 +32,7 @@ Five pages, one route each. Navigation is a top bar on wide screens and a bottom
 | `/convert` | Convert | Dates, times and durations, both ways |
 | `/learn` | Learn | How Neravel works, in plain language |
 
-The header shows the name "Neravel" and the time zone in use (for example "Europe/London"); the zone links to the setting. A time zone setting lives on the Now page and applies everywhere; it is remembered between visits (local storage). The default is the browser's zone. A one-line footer names the library and links to Learn.
+The header shows the name "Neravel" and the time zone in use (for example "Europe/London"); the zone links to the setting. A time zone setting lives on the Now page and applies everywhere; it is remembered between visits (local storage). The default is the browser's zone. A one-line footer names the library and links to Learn, except on Learn itself.
 
 Calendar and Year keep the month and year they show in the address (`calendar?year=2027&month=B`, `year?year=2028`), so the back button, bookmarks and the Year tiles all work. A missing or invalid value means the current month or year.
 
@@ -82,10 +82,11 @@ The slider's 100% end shows the last tick of the day, `999:999`, since 100% is t
 A single readable page with headings that the Now page links to (anchors `#calendar`, `#clock`, `#threshold`, `#pairs`, `#zones`; the other sections have anchors too). An "On this page" list of links opens it. Short paragraphs, each with a small worked example from the library. Sections:
 
 1. **The idea in brief.** The three ideas, one paragraph each.
-2. **The calendar** (`#calendar`). 26 months A–Z, 14 days each; the 26 month names in a two-row table; how to read `2027-B01` and `01B27`.
-3. **Threshold days** (`#threshold`). 26 × 14 = 364; the one or two days left over; they keep the Z letter but belong to no month; weekdays carry on through them.
-4. **Weekdays.** Two of each in every month; at New Year the starting weekday moves on by one or two days.
-5. **The clock** (`#clock`). 100 Neravel hours × 100 Neravel minutes × 100 ticks. A comparison table:
+2. **Why Neravel?** (`#why`). What it sets out to improve, framed as its designers' aims since Neravel is a proposal: months you can compare, dates you can place, time you can see, and that it works alongside normal time.
+3. **The calendar** (`#calendar`). 26 months A–Z, 14 days each; the 26 month names in a two-row table; how to read `2027-B01` and `01B27`.
+4. **Threshold days** (`#threshold`). 26 × 14 = 364; the one or two days left over; they keep the Z letter but belong to no month; weekdays carry on through them.
+5. **Weekdays.** Two of each in every month; at New Year the starting weekday moves on by one or two days.
+6. **The clock** (`#clock`). 100 Neravel hours × 100 Neravel minutes × 100 ticks. A comparison table:
 
    | Neravel | Everyday clock |
    |---|---|
@@ -94,10 +95,10 @@ A single readable page with headings that the Now page links to (anchors `#calen
    | 1 tick | 86.4 milliseconds |
 
    and landmarks: 06:00 = `25:00`, 12:00 = `50:00`, 18:00 = `75:00`, 15:03 = `62:70` — computed by the library, not typed in.
-6. **Percentages.** The hour *is* the percentage of the day; reading `62:50` as 62.50%.
-7. **Paired months** (`#pairs`). What a pair is and why it helps reports.
-8. **Time zones** (`#zones`). A reading is a local wall-clock reading; the same instant reads differently in each city; daylight-saving changes repeat or skip some readings, like any clock.
-9. **Where it comes from.** One line: Neravel is a proposed system; this app runs the open-source NeravelSharp library in the browser.
+7. **Percentages.** The hour *is* the percentage of the day; reading `62:50` as 62.50%.
+8. **Paired months** (`#pairs`). What a pair is and why it helps reports.
+9. **Time zones** (`#zones`). A reading is a local wall-clock reading; the same instant reads differently in each city; daylight-saving changes repeat or skip some readings, like any clock.
+10. **Where it comes from** (`#source`). Credits Arvelie and Neralie by Devine Lu Linvega; links to the Neravel website (`http://neravel.com/`) and its manifesto; says this app runs the open-source NeravelSharp library in the browser, and that NeravelSharp is an independent implementation, not affiliated with Neravel's authors.
 
 ## Visual design
 

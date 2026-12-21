@@ -29,6 +29,9 @@ internal static class AboutCommand
         Dates are written 2027-B01 (sortable) or 01B27 (for display).
 
         Try: neravel cal, neravel year, neravel convert 2027-01-15
+
+        More about Neravel: http://neravel.com/
+        This tool is an independent implementation, not affiliated with Neravel's authors.
         """;
 
     public static int Run(CliContext context)

@@ -12,7 +12,9 @@ Five pages, reached from the tabs at the top (or along the bottom on a phone):
 - **Calendar.** One month as two rows of seven days, so each column is one weekday and holds exactly two days. Each day shows its everyday date. Tap a day to see all its forms. Month Z also shows the year's threshold days.
 - **Year.** All 26 months at once, in 13 pairs, with the everyday dates each covers, and the threshold days at the end. A month opens in the calendar.
 - **Convert.** Dates, times of day and lengths of time, both ways, as you type. A slider sets the time as a share of the day.
-- **Learn.** How Neravel works, in plain words, with worked examples computed by the library.
+- **Learn.** Why Neravel exists and how it works, in plain words, with worked examples computed by the library. It credits where Neravel comes from and links to the [Neravel website](http://neravel.com/).
+
+The app is an independent implementation, not affiliated with Neravel's authors.
 
 The time zone you choose, and the cities on the world clock, are remembered on that device.
 

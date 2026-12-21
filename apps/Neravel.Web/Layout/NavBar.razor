@@ -30,13 +30,7 @@
 
     public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
 
-    private bool IsCurrent(string path)
-    {
-        string relative = Navigation.ToBaseRelativePath(Navigation.Uri);
-        int end = relative.IndexOfAny(['?', '#']);
-        string page = end < 0 ? relative : relative[..end];
-        return string.Equals(page.TrimEnd('/'), path, StringComparison.OrdinalIgnoreCase);
-    }
+    private bool IsCurrent(string path) => CurrentPage.Is(Navigation, path);
 
     private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => StateHasChanged();
 }

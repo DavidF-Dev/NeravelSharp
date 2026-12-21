@@ -1,6 +1,8 @@
 # The Neravel system
 
-This page sets out the Neravel rules that the library implements, in one place. It summarises the Neravel manifesto, the Neravel website and its JavaScript reference implementation, and research note 01, *What does a 14-day month buy?* (December 2026). Those sources are not distributed with this repository.
+This page sets out the Neravel rules that the library implements, in one place. It summarises the Neravel manifesto, the Neravel website and its JavaScript reference implementation, and research note 01, *What does a 14-day month buy?* (December 2026). The website is at [neravel.com](http://neravel.com/) and the manifesto at [neravel.com/manifesto.html](http://neravel.com/manifesto.html). No copies of the sources are kept in this repository.
+
+NeravelSharp is an independent implementation, not affiliated with Neravel's authors.
 
 For how the library exposes these rules, see [design.md](design.md).
 

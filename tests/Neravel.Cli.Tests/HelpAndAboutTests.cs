@@ -14,6 +14,8 @@ public class HelpAndAboutTests
         Assert.Contains("  1 nh   = 14 min 24 s\n", result.Output, StringComparison.Ordinal);
         Assert.Contains("  1 nmin = 8.64 s\n", result.Output, StringComparison.Ordinal);
         Assert.Contains("  1 tick = 86.4 ms\n", result.Output, StringComparison.Ordinal);
+        Assert.Contains("More about Neravel: http://neravel.com/\n", result.Output, StringComparison.Ordinal);
+        Assert.Contains("not affiliated with Neravel's authors", result.Output, StringComparison.Ordinal);
         Assert.DoesNotContain("\r", result.Output, StringComparison.Ordinal);
     }
 

@@ -64,6 +64,12 @@ NeravelDateTime now = NeravelClock.System.Now;   // the current reading in the l
 - `NeravelClock` reads the time from a `TimeProvider`, so tests can control it.
 - System.Text.Json support with no setup, including source generation, and type converters for configuration binding.
 
+## About Neravel
+
+Neravel joins two earlier designs by Devine Lu Linvega: Arvelie, a calendar of lettered fortnights, and Neralie, a clock of a million parts. Read more on the [Neravel website](http://neravel.com/), whose [manifesto](http://neravel.com/manifesto.html) makes the case for the system.
+
+NeravelSharp is an independent implementation, not affiliated with Neravel's authors.
+
 ## Licence
 
 MIT.

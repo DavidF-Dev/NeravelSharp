@@ -261,7 +261,9 @@ A duration may be negative: `neravel duration -6.25nh`. See [Durations](../../do
 
 ### about
 
-Prints a short explanation of the calendar, the clock and the units in civil time. `neravel explain` does the same.
+Prints a short explanation of the calendar, the clock and the units in civil time, and the address of the [Neravel website](http://neravel.com/). `neravel explain` does the same.
+
+This tool is an independent implementation, not affiliated with Neravel's authors.
 
 ## Exit codes
 

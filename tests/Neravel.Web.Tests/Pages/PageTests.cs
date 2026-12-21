@@ -138,10 +138,34 @@ public sealed class PageTests : IDisposable
 
         Assert.Contains("14.4 minutes", page.Markup, StringComparison.Ordinal);
         Assert.Contains("291:666", page.Markup, StringComparison.Ordinal);
-        foreach (string anchor in new[] { "calendar", "clock", "threshold", "pairs", "zones" })
+        foreach (string anchor in new[] { "why", "calendar", "clock", "threshold", "pairs", "zones", "source" })
         {
             Assert.NotNull(page.Find($"#{anchor}"));
         }
+    }
+
+    [Fact]
+    public void Learn_LinksToTheNeravelWebsiteAndSaysItIsIndependent()
+    {
+        var page = _context.Render<Learn>();
+
+        Assert.NotNull(page.Find("#source a[href='http://neravel.com/']"));
+        Assert.NotNull(page.Find("#source a[href='http://neravel.com/manifesto.html']"));
+        Assert.Contains("not affiliated with Neravel's authors", page.Find("#source").TextContent, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("", true)]
+    [InlineData("calendar", true)]
+    [InlineData("learn", false)]
+    [InlineData("learn#clock", false)]
+    public void Footer_LinksToLearn_ExceptOnLearn(string path, bool linked)
+    {
+        _context.Services.GetRequiredService<NavigationManager>().NavigateTo(path);
+
+        var layout = _context.Render<MainLayout>(parameters => parameters.Add(p => p.Body, (RenderFragment)(_ => { })));
+
+        Assert.Equal(linked, layout.FindAll(".site-footer a[href='learn']").Count == 1);
     }
 
     [Fact]

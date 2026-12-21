@@ -42,6 +42,12 @@ Two apps built on the library live in [`apps/`](apps):
 - [Command line](apps/Neravel.Cli/README.md): the `neravel` dotnet tool.
 - [Web app](apps/Neravel.Web/README.md): the Neravel clock in a browser, installable on phones.
 
+## About Neravel
+
+Neravel joins two earlier designs by Devine Lu Linvega: Arvelie, a calendar of lettered fortnights, and Neralie, a clock of a million parts. Read more on the [Neravel website](http://neravel.com/), whose [manifesto](http://neravel.com/manifesto.html) makes the case for the system.
+
+NeravelSharp is an independent implementation, not affiliated with Neravel's authors.
+
 ## Requirements
 
 .NET 8 or .NET 10. No other dependencies.
