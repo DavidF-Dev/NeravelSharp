@@ -32,6 +32,7 @@
     <Project Path="src/Neravel/Neravel.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Neravel.Cli.Tests/Neravel.Cli.Tests.csproj" />
     <Project Path="tests/Neravel.Tests/Neravel.Tests.csproj" />
   </Folder>
 </Solution>

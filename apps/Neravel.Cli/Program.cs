@@ -1,3 +1,3 @@
-using Neravel;
+using Neravel.Cli;
 
-Console.WriteLine(NeravelClock.System.Now);
+return CliApp.Run(args, CliContext.System);
