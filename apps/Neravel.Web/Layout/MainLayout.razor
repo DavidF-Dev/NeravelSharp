@@ -1,3 +1,43 @@
 ﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject TimeZoneService TimeZones
 
-@Body
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="brand" href="./">
+            <Icon Name="logo" Class="brand-logo" />
+            <span>Neravel</span>
+        </a>
+        <a class="zone-badge" href="./#zone">
+            <span class="visually-hidden">Time zone: </span>@TimeZones.Zone.Id
+        </a>
+        <NavBar />
+    </div>
+</header>
+
+<main id="main" class="page">
+    @if (TimeZones.IsReady)
+    {
+        @Body
+    }
+    else
+    {
+        <p class="muted">Loading…</p>
+    }
+</main>
+
+<footer class="site-footer">
+    <p>Neravel clock · Runs the open-source NeravelSharp library in your browser · <a href="learn">How it works</a></p>
+</footer>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        TimeZones.Changed += OnChanged;
+        await TimeZones.InitializeAsync();
+    }
+
+    public void Dispose() => TimeZones.Changed -= OnChanged;
+
+    private void OnChanged() => _ = InvokeAsync(StateHasChanged);
+}

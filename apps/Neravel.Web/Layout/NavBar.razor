@@ -1,0 +1,42 @@
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<nav class="tabs" aria-label="Main">
+    <ul>
+        @foreach (var tab in Tabs)
+        {
+            bool current = IsCurrent(tab.Path);
+            <li>
+                <a href="@(tab.Path.Length == 0 ? "./" : tab.Path)" class="@(current ? "tab current" : "tab")" aria-current="@(current ? "page" : null)">
+                    <Icon Name="@tab.Icon" />
+                    <span>@tab.Label</span>
+                </a>
+            </li>
+        }
+    </ul>
+</nav>
+
+@code {
+    private static readonly (string Path, string Label, string Icon)[] Tabs =
+    [
+        ("", "Now", "clock"),
+        ("calendar", "Calendar", "calendar"),
+        ("year", "Year", "grid"),
+        ("convert", "Convert", "arrows"),
+        ("learn", "Learn", "book"),
+    ];
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+
+    private bool IsCurrent(string path)
+    {
+        string relative = Navigation.ToBaseRelativePath(Navigation.Uri);
+        int end = relative.IndexOfAny(['?', '#']);
+        string page = end < 0 ? relative : relative[..end];
+        return string.Equals(page.TrimEnd('/'), path, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => StateHasChanged();
+}

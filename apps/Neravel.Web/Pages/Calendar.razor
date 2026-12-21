@@ -1,0 +1,193 @@
+@page "/calendar"
+@implements IDisposable
+@inject TimeZoneService TimeZones
+@inject NavigationManager Navigation
+
+<PageTitle>Neravel · Calendar · @_view.Title @_view.Year</PageTitle>
+
+<section class="month-header">
+    <h1><span class="month-letter">@_view.Month.GetLetter()</span> · @_view.Month.GetSpokenName() <span class="h1-year">@_view.Year</span></h1>
+    <p class="muted">@_view.CivilRange</p>
+    <p>@_view.PairLabel</p>
+
+    <div class="toolbar">
+        <button type="button" class="button" disabled="@(!_view.HasPrevious)" @onclick="() => Go(_view.Previous.Year, _view.Previous.Month)">
+            <Icon Name="previous" /><span>Previous</span>
+        </button>
+        <button type="button" class="button" @onclick="GoToday">Today</button>
+        <button type="button" class="button" disabled="@(!_view.HasNext)" @onclick="() => Go(_view.Next.Year, _view.Next.Month)">
+            <span>Next</span><Icon Name="next" />
+        </button>
+        <div class="field inline year-field">
+            <label for="calendar-year">Year</label>
+            <input id="calendar-year" type="text" inputmode="numeric" autocomplete="off" value="@_yearText"
+                   aria-invalid="@(_yearError is null ? "false" : "true")"
+                   aria-describedby="@(_yearError is null ? null : "calendar-year-error")"
+                   @onchange="JumpToYear" />
+        </div>
+    </div>
+    @if (_yearError is not null)
+    {
+        <p id="calendar-year-error" class="error">@_yearError</p>
+    }
+</section>
+
+<section class="card" aria-labelledby="grid-heading">
+    <h2 id="grid-heading" class="visually-hidden">Days of @_view.Title</h2>
+    <table class="month-grid">
+        <thead>
+            <tr>
+                @foreach (var heading in _view.WeekdayHeadings)
+                {
+                    <th scope="col">@heading</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var row in _view.Rows)
+            {
+                <tr>
+                    @foreach (var cell in row)
+                    {
+                        <td class="@(cell.IsWeekend ? "weekend" : null)">
+                            <DayButton Cell="cell" Selected="@(_selected == cell.Date)" OnSelect="Select" />
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+    <p class="muted caption">Every month starts where the last left off, so the weekdays line up in two neat rows.</p>
+</section>
+
+@if (_view.ThresholdDays.Count > 0)
+{
+    <section class="card threshold" aria-labelledby="threshold-heading">
+        <h2 id="threshold-heading">Threshold days</h2>
+        <ul class="threshold-days">
+            @foreach (var cell in _view.ThresholdDays)
+            {
+                <li>
+                    <DayButton Cell="cell" Selected="@(_selected == cell.Date)" OnSelect="Select" ShowCode="true" />
+                </li>
+            }
+        </ul>
+        <p>26 months of 14 days make 364 days, but a year has 365 or 366. The one or two days left over are threshold days: they close the year and belong to no month.</p>
+    </section>
+}
+
+@if (_selected is { } selected)
+{
+    var description = DateDescription.For(selected);
+    <section class="card panel" aria-labelledby="panel-heading">
+        <div class="panel-head">
+            <h2 id="panel-heading" tabindex="-1" @ref="_panelHeading">@description.InWords</h2>
+            <button type="button" class="icon-button" aria-label="Close" @onclick="() => _selected = null">
+                <Icon Name="close" />
+            </button>
+        </div>
+        <DateDetails Date="description" />
+    </section>
+}
+
+@code {
+    private ITimer? _timer;
+    private CalendarMonthView _view = CalendarMonthView.Create(2027, NeravelMonth.A, default);
+    private NeravelDate _today;
+    private NeravelDate? _selected;
+    private bool _focusPanel;
+    private ElementReference _panelHeading;
+    private string _yearText = string.Empty;
+    private string? _yearError;
+
+    /// <summary>The year to show; today's year if absent or invalid.</summary>
+    [SupplyParameterFromQuery(Name = "year")]
+    public int? Year { get; set; }
+
+    /// <summary>The month letter to show; today's month if absent or invalid.</summary>
+    [SupplyParameterFromQuery(Name = "month")]
+    public string? Month { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _today = TimeZones.Clock.Today;
+        TimeZones.Changed += OnZonesChanged;
+        _timer = TimeZones.TimeProvider.CreateTimer(
+            _ => _ = InvokeAsync(CheckToday), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+    }
+
+    protected override void OnParametersSet()
+    {
+        int year = Year is >= 1 and <= 9999 ? Year.Value : _today.Year;
+        NeravelMonth month = MonthText.FromLetter(Month) ?? (Year is null ? _today.Month : NeravelMonth.A);
+        if (_view.Year != year || _view.Month != month)
+        {
+            _selected = null;
+        }
+
+        Build(year, month);
+        _yearText = year.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        _yearError = null;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusPanel && _selected is not null)
+        {
+            _focusPanel = false;
+            await _panelHeading.FocusAsync();
+        }
+    }
+
+    public void Dispose()
+    {
+        TimeZones.Changed -= OnZonesChanged;
+        _timer?.Dispose();
+    }
+
+    private void Build(int year, NeravelMonth month) => _view = CalendarMonthView.Create(year, month, _today);
+
+    private void Go(int year, NeravelMonth month) =>
+        Navigation.NavigateTo($"calendar?year={year}&month={month.GetLetter()}");
+
+    private void GoToday() => Go(_today.Year, _today.Month);
+
+    private void Select(NeravelDate date)
+    {
+        _selected = date;
+        _focusPanel = true;
+    }
+
+    private void JumpToYear(ChangeEventArgs e)
+    {
+        _yearText = e.Value as string ?? string.Empty;
+        if (int.TryParse(_yearText.Trim(), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int year)
+            && year is >= 1 and <= 9999)
+        {
+            _yearError = null;
+            Go(year, _view.Month);
+        }
+        else
+        {
+            _yearError = "Enter a year from 1 to 9999.";
+        }
+    }
+
+    private void CheckToday()
+    {
+        NeravelDate today = TimeZones.Clock.Today;
+        if (today != _today)
+        {
+            _today = today;
+            Build(_view.Year, _view.Month);
+            StateHasChanged();
+        }
+    }
+
+    private void OnZonesChanged() => _ = InvokeAsync(() =>
+    {
+        _today = TimeZones.Clock.Today;
+        Build(_view.Year, _view.Month);
+        StateHasChanged();
+    });
+}

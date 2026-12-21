@@ -32,7 +32,9 @@ Five pages, one route each. Navigation is a top bar on wide screens and a bottom
 | `/convert` | Convert | Dates, times and durations, both ways |
 | `/learn` | Learn | How Neravel works, in plain language |
 
-The header shows the name "Neravel" and the time zone in use (for example "Europe/London"). A time zone setting lives on the Now page and applies everywhere; it is remembered between visits (local storage). The default is the browser's zone.
+The header shows the name "Neravel" and the time zone in use (for example "Europe/London"); the zone links to the setting. A time zone setting lives on the Now page and applies everywhere; it is remembered between visits (local storage). The default is the browser's zone. A one-line footer names the library and links to Learn.
+
+Calendar and Year keep the month and year they show in the address (`calendar?year=2027&month=B`, `year?year=2028`), so the back button, bookmarks and the Year tiles all work. A missing or invalid value means the current month or year.
 
 ### Now (`/`)
 
@@ -44,7 +46,7 @@ The landing page. Top to bottom:
    - "An hour can be a percentage" — "It is 62.50% of the way through the day, so it is hour 62."
    - "A month can always have two Mondays" — "Every month is 14 days: two of each weekday." Shows this month's two Mondays.
    - "A tick can mark a millionth of a day" — "A tick lasts 86.4 milliseconds." Shows the live tick of the day, `625 000` of `1 000 000`.
-4. **Around the world.** The same moment in four zones: the visitor's own, plus London, New York and Tokyo by default. Each row: city, Neravel date and time, civil time. An "Add a city" picker (a short curated list of about 20 cities, IANA ids) and remove buttons; the list is remembered. A one-line note: "A Neravel reading is local, like any clock: each city reads its own time."
+4. **Around the world.** The same moment in four zones: the visitor's own, plus London, New York and Tokyo by default. Each row: city, Neravel date and time, civil time. The visitor's own row comes first, marked "(you)", and cannot be removed; a listed city that is the visitor's own zone is not shown twice. An "Add a city" picker (a short curated list of about 20 cities, IANA ids) and remove buttons; the list is remembered. A one-line note: "A Neravel reading is local, like any clock: each city reads its own time."
 5. **Time zone setting.** "Showing times for: Europe/London — change". Opens the same city list.
 
 ### Calendar (`/calendar`)
@@ -71,11 +73,13 @@ Three converters, each two-way, each updating as you type. Invalid input shows a
 
 1. **Date.** Civil date (native date picker) ⇄ Neravel date (year number, month dropdown showing "B · Bernal", day dropdown 1–14, plus 15 and 16 when the month is Z and the year has them). Changing either side updates the other. The result shows the Neravel date in words and short forms, and the weekday.
 2. **Time of day.** Civil time (native time picker, with seconds) ⇄ Neravel time (hours, minutes, ticks fields) ⇄ a percentage slider (0–100% of the day). All three stay in step. Result shows `625:000`, `62:50`, `62.50%`. A note explains that a Neravel tick is shorter than a second, so converting a Neravel time to the civil clock may show a fraction of a second.
-3. **Duration.** "How long is …": civil hours and minutes ⇄ Neravel hours (decimal, e.g. `6.25`). Shows the result as Neravel hours, Neravel minutes and ticks, and as a percentage of a day. Example presets: "a 90-minute film", "an 8-hour working day", "a 30-minute lunch".
+3. **Duration.** "How long is …": civil hours and minutes ⇄ Neravel hours (decimal, e.g. `6.25`). Shows the result as Neravel hours, Neravel minutes and ticks, as a percentage of a day, and as an everyday length. Example presets: "a 90-minute film", "an 8-hour working day", "a 30-minute lunch". Most whole civil minutes are not a whole number of ticks (a 30-minute lunch is 2.0833 Neravel hours), so the result is rounded down to the tick, and a note says so when that happens. Lengths run up to 1000 days (24 000 hours or 100 000 Neravel hours); Neravel hours take up to four decimal places, one tick.
+
+The slider's 100% end shows the last tick of the day, `999:999`, since 100% is the end of the day rather than a time within it. When the visitor changes the Neravel month or year so that the chosen day no longer exists (Z16 in a common year, or day 15 outside Z), the day moves to the month's last day.
 
 ### Learn (`/learn`)
 
-A single readable page with headings that the Now page links to (anchors `#calendar`, `#clock`, `#threshold`, `#pairs`, `#zones`). Short paragraphs, each with a small live or worked example from the library. Sections:
+A single readable page with headings that the Now page links to (anchors `#calendar`, `#clock`, `#threshold`, `#pairs`, `#zones`; the other sections have anchors too). An "On this page" list of links opens it. Short paragraphs, each with a small worked example from the library. Sections:
 
 1. **The idea in brief.** The three ideas, one paragraph each.
 2. **The calendar** (`#calendar`). 26 months A–Z, 14 days each; the 26 month names in a two-row table; how to read `2027-B01` and `01B27`.
@@ -116,7 +120,10 @@ A single readable page with headings that the Now page links to (anchors `#calen
 
 - Blazor WebAssembly, `net10.0`, the existing PWA template and service worker. Project reference to `src/Neravel`.
 - **Logic out of components.** Text and calculations that pages show (date in words, month tiles, grid layout, conversions, duration presets, city list) live in plain C# classes under `Model/`, so they can be unit tested without a browser. Components only bind and render.
-- **Time zone** is a scoped service holding the chosen `TimeZoneInfo` and a `NeravelClock`; it raises a change event. Persistence uses a few lines of JS interop to local storage. Use IANA ids; WebAssembly includes time zone data, but check every curated city resolves.
+- **Time zone** is a scoped service holding the chosen `TimeZoneInfo` and a `NeravelClock`; it raises a change event. Persistence uses a few lines of JS interop to local storage, behind a small `ISettingsStore` interface so the service can be tested without a browser. Keys: `neravel.zone` (absent means the browser's zone) and `neravel.cities` (comma-separated IANA ids). The browser's zone comes from `Intl.DateTimeFormat().resolvedOptions().timeZone`. Use IANA ids; WebAssembly includes time zone data, but check every curated city resolves.
+- **Time source:** the app reads the time and creates timers through an injected `TimeProvider`, so tests can stop the clock.
+- **Anchors:** Blazor does not scroll to a fragment when a page first renders, so Learn scrolls to it with one line of JS interop.
+- **Offline:** if the browser refuses the service worker, the app logs a warning and runs as an ordinary page.
 - **Clock refresh:** a single timer at 100 ms on the Now page only; other pages refresh once a second at most, and only where they show the current time. Dispose timers with the component.
 - **Base path:** keep `<base href="/" />`; hosting under a sub-path is a deployment change, documented in the README.
 - **Culture:** month names come from the library. Civil dates and times in the UI use a fixed, readable invariant style ("15 Jan 2027", "15:03:00"), not the browser culture, so text and tests agree.
@@ -125,5 +132,5 @@ A single readable page with headings that the Now page links to (anchors `#calen
 ## Testing
 
 - `tests/Neravel.Web.Tests` (xUnit v3, `net10.0`) tests the `Model/` classes with fixed dates and times: date in words, calendar grid (two of each weekday, threshold strip only for Z, leap years), year tiles and civil ranges, converters both ways and their validation messages, duration presets, every curated city resolving to a zone.
-- Components can be tested with bUnit if it fits xUnit v3 cleanly; otherwise rely on model tests and a manual browser check.
+- Components are smoke-tested with bUnit (it works with xUnit v3): each page renders at a fixed instant and shows the expected values; key interactions (adding a city, choosing a zone, tapping a day, bad input) behave.
 - A manual check in a browser before finishing: each page at 375 px and 1280 px, light and dark, keyboard-only navigation, install prompt available from the published build.

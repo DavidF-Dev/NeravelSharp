@@ -1,0 +1,50 @@
+@* Small line icons, drawn on a 24-unit grid in the current text colour. Decorative: always paired with text. *@
+<svg class="icon @Class" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"
+     fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    @switch (Name)
+    {
+        case "clock":
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+            break;
+        case "calendar":
+            <rect x="3.5" y="5" width="17" height="15" rx="2" />
+            <path d="M3.5 10h17M8 3v4M16 3v4" />
+            break;
+        case "grid":
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+            <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+            break;
+        case "arrows":
+            <path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" />
+            break;
+        case "book":
+            <path d="M4 19V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0 0 4h14v-4" />
+            break;
+        case "previous":
+            <path d="M15 5l-7 7 7 7" />
+            break;
+        case "next":
+            <path d="M9 5l7 7-7 7" />
+            break;
+        case "close":
+            <path d="M6 6l12 12M18 6L6 18" />
+            break;
+        case "logo":
+            <circle cx="12" cy="12" r="9" stroke-opacity="0.25" />
+            <path d="M12 3a9 9 0 1 1-6.364 15.364" />
+            break;
+    }
+</svg>
+
+@code {
+    /// <summary>Which icon: clock, calendar, grid, arrows, book, previous, next, close or logo.</summary>
+    [Parameter, EditorRequired]
+    public string Name { get; set; } = string.Empty;
+
+    /// <summary>Extra CSS classes.</summary>
+    [Parameter]
+    public string? Class { get; set; }
+}

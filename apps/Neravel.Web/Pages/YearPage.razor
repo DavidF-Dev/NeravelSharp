@@ -1,0 +1,139 @@
+@page "/year"
+@implements IDisposable
+@inject TimeZoneService TimeZones
+@inject NavigationManager Navigation
+
+<PageTitle>Neravel · Year @_view.Year</PageTitle>
+
+<section class="month-header">
+    <h1>@_view.Year</h1>
+    <p>
+        @_view.Intro
+        @if (_view.IsLeapYear)
+        {
+            <span class="pill">leap year</span>
+        }
+    </p>
+    <div class="toolbar">
+        <button type="button" class="button" disabled="@(_view.Year <= 1)" @onclick="() => Go(_view.Year - 1)">
+            <Icon Name="previous" /><span>Previous</span>
+        </button>
+        <button type="button" class="button" @onclick="() => Go(_today.Year)">This year</button>
+        <button type="button" class="button" disabled="@(_view.Year >= 9999)" @onclick="() => Go(_view.Year + 1)">
+            <span>Next</span><Icon Name="next" />
+        </button>
+        <div class="field inline year-field">
+            <label for="year-year">Year</label>
+            <input id="year-year" type="text" inputmode="numeric" autocomplete="off" value="@_yearText"
+                   aria-invalid="@(_yearError is null ? "false" : "true")"
+                   aria-describedby="@(_yearError is null ? null : "year-year-error")"
+                   @onchange="JumpToYear" />
+        </div>
+    </div>
+    @if (_yearError is not null)
+    {
+        <p id="year-year-error" class="error">@_yearError</p>
+    }
+</section>
+
+<p class="muted caption">Two months together make a 28-day period with four of every weekday. Pairs give steadier totals for reports when holidays fall unevenly.</p>
+
+<ol class="pairs">
+    @foreach (var pair in _view.Pairs)
+    {
+        <li class="pair">
+            <h2 class="pair-label">@pair.Label</h2>
+            <div class="pair-tiles">
+                <MonthTileLink Tile="pair.First" />
+                <MonthTileLink Tile="pair.Second" />
+            </div>
+        </li>
+    }
+</ol>
+
+<section class="card threshold" aria-labelledby="threshold-heading">
+    <h2 id="threshold-heading">@_view.ThresholdTitle</h2>
+    <ul class="threshold-list">
+        @foreach (var cell in _view.ThresholdDays)
+        {
+            <li class="@(cell.IsToday ? "today" : null)">
+                <code class="neravel">@cell.Code</code>
+                <span>@cell.Description.Weekday @cell.Description.CivilDate</span>
+                @if (cell.IsToday)
+                {
+                    <span class="day-today">Today</span>
+                }
+            </li>
+        }
+    </ul>
+    <p class="muted">They close the year and belong to no month or pair.</p>
+</section>
+
+@code {
+    private ITimer? _timer;
+    private YearView _view = YearView.Create(2027, default);
+    private NeravelDate _today;
+    private string _yearText = string.Empty;
+    private string? _yearError;
+
+    /// <summary>The year to show; this year if absent or invalid.</summary>
+    [SupplyParameterFromQuery(Name = "year")]
+    public int? Year { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _today = TimeZones.Clock.Today;
+        TimeZones.Changed += OnZonesChanged;
+        _timer = TimeZones.TimeProvider.CreateTimer(
+            _ => _ = InvokeAsync(CheckToday), null, TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
+    }
+
+    protected override void OnParametersSet()
+    {
+        int year = Year is >= 1 and <= 9999 ? Year.Value : _today.Year;
+        _view = YearView.Create(year, _today);
+        _yearText = year.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        _yearError = null;
+    }
+
+    public void Dispose()
+    {
+        TimeZones.Changed -= OnZonesChanged;
+        _timer?.Dispose();
+    }
+
+    private void Go(int year) => Navigation.NavigateTo($"year?year={year}");
+
+    private void JumpToYear(ChangeEventArgs e)
+    {
+        _yearText = e.Value as string ?? string.Empty;
+        if (int.TryParse(_yearText.Trim(), System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int year)
+            && year is >= 1 and <= 9999)
+        {
+            _yearError = null;
+            Go(year);
+        }
+        else
+        {
+            _yearError = "Enter a year from 1 to 9999.";
+        }
+    }
+
+    private void CheckToday()
+    {
+        NeravelDate today = TimeZones.Clock.Today;
+        if (today != _today)
+        {
+            _today = today;
+            _view = YearView.Create(_view.Year, today);
+            StateHasChanged();
+        }
+    }
+
+    private void OnZonesChanged() => _ = InvokeAsync(() =>
+    {
+        _today = TimeZones.Clock.Today;
+        _view = YearView.Create(_view.Year, _today);
+        StateHasChanged();
+    });
+}
