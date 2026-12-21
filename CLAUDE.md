@@ -18,6 +18,8 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 
 ## Code
 
+These rules are for the library, `src/Neravel`. The apps follow the Apps section.
+
 - Target `net8.0` and `net10.0`. No runtime dependencies.
 - Nullable enabled, warnings as errors, analyzers at `latest-recommended`. Fix warnings; suppress only with a stated reason.
 - Public value types are immutable `readonly struct`s with value equality, following the interface list in the design.
@@ -28,6 +30,14 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 - Never name a Neravel tick property `Ticks`: use `Tick`, `TickOfDay` or `TotalTicks`, so it cannot be confused with .NET ticks.
 - The public API is tracked in `src/Neravel/PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` (PublicApiAnalyzers). Any public API change must update `PublicAPI.Unshipped.txt` in the same change; treat that diff as the API review. At a release, move the entries to `PublicAPI.Shipped.txt`.
 - File-scoped namespaces, one public type per file, file name matches the type. A large type may be split into partial files named `Type.Aspect.cs` (for example `NeravelDate.Formatting.cs`).
+
+## Apps
+
+- `apps/` holds programs built on the library: `Neravel.Cli` (the `neravel` dotnet tool) and `Neravel.Web` (a Blazor WebAssembly app, installable as a PWA).
+- Apps reference the library by project, target `net10.0` only, and keep the shared build settings (nullable, warnings as errors, analyzers).
+- Apps may take package dependencies, through `Directory.Packages.props`. The library's allocation and public API rules do not apply.
+- An app needing something the library lacks is a library change: follow `docs/design.md` and its rules for it.
+- The apps are not part of the library's design document. Describe each app in its own `README.md`.
 
 ## Comments
 
@@ -51,7 +61,7 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 
 ## Continuous integration
 
-- `.github/workflows/ci.yml` builds and tests on Linux, Windows and macOS, then packs the library. Keep it passing on all three.
+- `.github/workflows/ci.yml` builds and tests on Linux, Windows and macOS, then packs the library and the command-line tool and publishes the web app as artifacts. Keep it passing on all three.
 
 ## Commands
 
@@ -59,4 +69,6 @@ A C# library for dates, times and durations in the Neravel system. The agreed de
 dotnet build
 dotnet test
 dotnet run -c Release --project benchmarks/Neravel.Benchmarks
+dotnet run --project apps/Neravel.Cli
+dotnet run --project apps/Neravel.Web
 ```

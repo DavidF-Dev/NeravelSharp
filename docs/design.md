@@ -332,6 +332,7 @@ NeravelSharp/
 ├── src/Neravel/                    library
 ├── tests/Neravel.Tests/            xUnit tests
 ├── benchmarks/Neravel.Benchmarks/  BenchmarkDotNet
+├── apps/                           programs built on the library (not covered here)
 ├── docs/                           Markdown documentation
 ├── NeravelSharp.slnx
 ├── Directory.Build.props

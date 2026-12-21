@@ -63,12 +63,39 @@ jobs:
             8.0.x
             10.0.x
 
-      - name: Pack
+      - name: Pack library
         run: dotnet pack src/Neravel/Neravel.csproj --configuration Release --output artifacts
 
-      - name: Upload package
+      - name: Pack command-line tool
+        run: dotnet pack apps/Neravel.Cli/Neravel.Cli.csproj --configuration Release --output artifacts
+
+      - name: Upload packages
         uses: actions/upload-artifact@v7
         with:
-          name: nuget-package
+          name: packages
           path: artifacts/*
+          if-no-files-found: error
+
+  web:
+    name: Publish web app
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        run: dotnet publish apps/Neravel.Web/Neravel.Web.csproj --configuration Release --output web
+
+      - name: Upload web app
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-app
+          path: web/wwwroot
           if-no-files-found: error

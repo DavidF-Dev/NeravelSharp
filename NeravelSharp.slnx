@@ -20,6 +20,10 @@
     <File Path="docs/specification.md" />
     <File Path="docs/performance.md" />
   </Folder>
+  <Folder Name="/apps/">
+    <Project Path="apps/Neravel.Cli/Neravel.Cli.csproj" />
+    <Project Path="apps/Neravel.Web/Neravel.Web.csproj" />
+  </Folder>
   <Folder Name="/benchmarks/">
     <Project Path="benchmarks/Neravel.Benchmarks/Neravel.Benchmarks.csproj" />
   </Folder>

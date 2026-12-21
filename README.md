@@ -17,7 +17,7 @@ The package is not on NuGet yet. Reference the project from a clone of the repos
 dotnet add reference path/to/NeravelSharp/src/Neravel/Neravel.csproj
 ```
 
-Each CI run also builds the package, as the `nuget-package` artifact.
+Each CI run also builds the package, in the `packages` artifact.
 
 ```csharp
 using Neravel;
@@ -34,6 +34,13 @@ var now = NeravelClock.System.Now;        // the current reading in the local ti
 Start with [Getting started](docs/getting-started.md), or see the [documentation index](docs/README.md).
 
 **Status:** feature-complete for version 1, not yet released. Version 0.1.
+
+## Apps
+
+Two apps built on the library live in [`apps/`](apps):
+
+- [Command line](apps/Neravel.Cli/README.md): the `neravel` dotnet tool.
+- [Web app](apps/Neravel.Web/README.md): the Neravel clock in a browser, installable on phones.
 
 ## Requirements
 
