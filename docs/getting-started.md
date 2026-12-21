@@ -8,7 +8,7 @@ The package is not on NuGet yet. Reference the project from a clone of the repos
 dotnet add reference path/to/NeravelSharp/src/Neravel/Neravel.csproj
 ```
 
-Each CI run also builds the package, in the `packages` artifact.
+Each [release](https://github.com/DavidF-Dev/NeravelSharp/releases) has the package attached, and each CI run builds it in the `packages` artifact.
 
 The package targets .NET 8 and .NET 10 and has no dependencies. Add the namespace:
 

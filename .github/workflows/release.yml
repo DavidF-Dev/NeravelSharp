@@ -1,0 +1,90 @@
+name: Release
+
+# Runs only when a version tag such as v0.1.0 is pushed, so a release is always a deliberate step.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: true
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Build
+        run: dotnet build NeravelSharp.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test --solution NeravelSharp.slnx --configuration Release --no-build
+
+  release:
+    name: Create release
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Check the tag matches the version
+        id: version
+        run: |
+          version=$(dotnet msbuild src/Neravel/Neravel.csproj -getProperty:Version)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Directory.Build.props."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Pack library
+        run: dotnet pack src/Neravel/Neravel.csproj --configuration Release --output artifacts
+
+      - name: Pack command-line tool
+        run: dotnet pack apps/Neravel.Cli/Neravel.Cli.csproj --configuration Release --output artifacts
+
+      - name: Publish web app
+        run: |
+          dotnet publish apps/Neravel.Web/Neravel.Web.csproj --configuration Release --output web
+          (cd web/wwwroot && zip -qr "../../artifacts/neravel-web-${{ steps.version.outputs.version }}.zip" .)
+
+      # A version with a suffix, such as 1.0.0-rc.1, is marked as a pre-release.
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          prerelease=""
+          case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" artifacts/* \
+            --verify-tag --generate-notes --title "NeravelSharp $VERSION" $prerelease

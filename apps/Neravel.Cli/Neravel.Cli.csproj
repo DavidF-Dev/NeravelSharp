@@ -8,7 +8,6 @@
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>neravel</ToolCommandName>
     <PackageId>NeravelSharp.Cli</PackageId>
-    <Version>0.1.0</Version>
     <Description>Neravel dates and times on the command line.</Description>
     <Authors>David F Dev</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

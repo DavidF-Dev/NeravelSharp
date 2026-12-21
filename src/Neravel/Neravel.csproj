@@ -10,7 +10,6 @@
   <PropertyGroup Label="Package">
     <IsPackable>true</IsPackable>
     <PackageId>NeravelSharp</PackageId>
-    <Version>0.1.0</Version>
     <Authors>David F Dev</Authors>
     <Copyright>Copyright (c) 2026 David F Dev</Copyright>
     <PackageProjectUrl>https://github.com/DavidF-Dev/NeravelSharp</PackageProjectUrl>

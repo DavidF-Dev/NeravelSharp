@@ -28,7 +28,7 @@ These rules are for the library, `src/Neravel`. The apps follow the Apps section
 - Validate once, at construction and in factory methods. Internal paths trust validated values.
 - Throw as the BCL does: `ArgumentOutOfRangeException` for bad values, `FormatException` for bad text, `OverflowException` for duration overflow.
 - Never name a Neravel tick property `Ticks`: use `Tick`, `TickOfDay` or `TotalTicks`, so it cannot be confused with .NET ticks.
-- The public API is tracked in `src/Neravel/PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` (PublicApiAnalyzers). Any public API change must update `PublicAPI.Unshipped.txt` in the same change; treat that diff as the API review. At a release, move the entries to `PublicAPI.Shipped.txt`.
+- The public API is tracked in `src/Neravel/PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt` (PublicApiAnalyzers). Any public API change must update `PublicAPI.Unshipped.txt` in the same change; treat that diff as the API review. At 1.0, move the entries to `PublicAPI.Shipped.txt`; until then the API is unshipped.
 - File-scoped namespaces, one public type per file, file name matches the type. A large type may be split into partial files named `Type.Aspect.cs` (for example `NeravelDate.Formatting.cs`).
 
 ## Apps
@@ -63,6 +63,13 @@ These rules are for the library, `src/Neravel`. The apps follow the Apps section
 
 - `.github/workflows/ci.yml` builds and tests on Linux, Windows and macOS, then packs the library and the command-line tool and publishes the web app as artifacts. Keep it passing on all three.
 - `.github/workflows/deploy.yml` deploys the web app to GitHub Pages at https://neravel.davidfdev.com/. It runs only by hand, from the Actions tab.
+
+## Releases
+
+- One version for the library and the tool, in `Directory.Build.props`. Semantic versioning; stay below 1.0 until the public API has settled.
+- To release: update the version, commit, tag that commit `vX.Y.Z`, and push the tag. Tag and push only when asked.
+- `.github/workflows/release.yml` runs on the tag: it tests on all three platforms, checks the tag matches the version, and creates a GitHub release with the library and tool packages and the web app as a zip. A version with a suffix (`1.0.0-rc.1`) becomes a pre-release.
+- A release does not deploy the web app or publish to NuGet.
 
 ## Commands
 

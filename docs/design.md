@@ -52,7 +52,7 @@ The Neravel rules themselves are summarised in [specification.md](specification.
 | 13 | Culture | All formatting is culture-invariant. `IFormatProvider` arguments are accepted and ignored. |
 | 14 | Clock changes | Repeated local time resolves to the earlier occurrence; skipped local time shifts forward by the gap. Either can be set to throw. |
 | 15 | Packaging | Package ID `NeravelSharp` (the tool: `NeravelSharp.Cli`), namespace `Neravel`. An independent implementation does not take the plain `Neravel` ID. MIT licence, version 0.1, targets `net8.0` and `net10.0`, no dependencies. JSON converters in the main package. |
-| 16 | Repository | [github.com/DavidF-Dev/NeravelSharp](https://github.com/DavidF-Dev/NeravelSharp). CI builds and tests on Linux, Windows and macOS. The web app is deployed by hand to GitHub Pages, at [neravel.davidfdev.com](https://neravel.davidfdev.com/). Not published to NuGet yet. |
+| 16 | Repository | [github.com/DavidF-Dev/NeravelSharp](https://github.com/DavidF-Dev/NeravelSharp). CI builds and tests on Linux, Windows and macOS. The web app is deployed by hand to GitHub Pages, at [neravel.davidfdev.com](https://neravel.davidfdev.com/). Pushing a version tag (`v0.1.0`) creates a GitHub release with the packages attached. Not published to NuGet yet. |
 
 ## Public API
 

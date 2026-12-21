@@ -19,7 +19,7 @@ The package is not on NuGet yet. Reference the project from a clone of the repos
 dotnet add reference path/to/NeravelSharp/src/Neravel/Neravel.csproj
 ```
 
-Each CI run also builds the package, in the `packages` artifact.
+Each [release](https://github.com/DavidF-Dev/NeravelSharp/releases) has the package attached, and each CI run builds it in the `packages` artifact.
 
 ```csharp
 using Neravel;
@@ -35,7 +35,7 @@ var now = NeravelClock.System.Now;        // the current reading in the local ti
 
 Start with [Getting started](docs/getting-started.md), or see the [documentation index](docs/README.md).
 
-**Status:** feature-complete for version 1, not yet released. Version 0.1.
+**Status:** version 0.1. Releases are on [GitHub](https://github.com/DavidF-Dev/NeravelSharp/releases); not on NuGet yet.
 
 ## Apps
 

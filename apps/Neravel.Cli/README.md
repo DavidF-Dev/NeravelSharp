@@ -16,6 +16,12 @@ neravel
 
 To update, run `dotnet tool update --global NeravelSharp.Cli --add-source artifacts`. To remove it, run `dotnet tool uninstall --global NeravelSharp.Cli`.
 
+Or download `NeravelSharp.Cli.<version>.nupkg` from a [release](https://github.com/DavidF-Dev/NeravelSharp/releases) into a folder, and install from there:
+
+```powershell
+dotnet tool install --global NeravelSharp.Cli --add-source path/to/folder
+```
+
 CI also builds the package, in the `packages` artifact.
 
 To run it from the repository without installing:

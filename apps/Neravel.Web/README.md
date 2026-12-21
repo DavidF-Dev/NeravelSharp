@@ -42,7 +42,7 @@ The tests cover the classes in `Model/` and `Services/`, and render each page wi
 dotnet publish apps/Neravel.Web -c Release -o web
 ```
 
-The site is the static files in `web/wwwroot`. CI publishes them as the `web-app` artifact. Offline support and installing only work from the published build, served over HTTPS (or from `localhost`).
+The site is the static files in `web/wwwroot`. CI publishes them as the `web-app` artifact, and each [release](https://github.com/DavidF-Dev/NeravelSharp/releases) attaches them as a zip. Offline support and installing only work from the published build, served over HTTPS (or from `localhost`).
 
 ## Hosting
 

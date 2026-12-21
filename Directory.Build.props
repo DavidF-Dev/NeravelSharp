@@ -9,5 +9,7 @@
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
     <IsPackable>false</IsPackable>
+    <!-- The one version for the library and the tool. A release tag must match it, as v0.1.0. -->
+    <Version>0.1.0</Version>
   </PropertyGroup>
 </Project>
